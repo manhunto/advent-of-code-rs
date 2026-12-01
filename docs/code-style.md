@@ -41,7 +41,8 @@ impl Day07 {
   Avoid generic closure parameters (`key: impl Fn(..) -> K`).
 - **Preferred going forward:** put the per-part behaviour on the enum itself
   (`impl Mode { fn apply(&self, ..) }`), so `solve` reads as a list of steps:
-  `order.sort(&mut frequencies);` instead of a `match` in the middle of `solve`.
+  `.sorted_by(|frequency, other| order.compare(frequency, other))` instead of a `match` in the
+  middle of `solve`.
 - **Preferred going forward:** helpers that don't use `self` are associated functions
   (`fn parse(input: &str)`, called as `Self::parse(input)`) — the signature then says "no state"
   (`clippy::unused_self`). Older days use `&self` everywhere; don't rewrite them just for this.
@@ -74,6 +75,8 @@ impl Day07 {
 
 ## Expressions
 
+- Prefer one unbroken iterator chain over `collect` into a `mut` collection, an in-place step
+  (`sort`), then a second chain: sort inside the chain with `sorted_by` / `sorted_by_key`.
 - Iterator chains ending in `.sum()` / `.product()` (no `.to_string()`; the return type drives
   the turbofish).
 - Common `itertools` adaptors are welcome (`counts`, `collect_tuple`, `sorted_by_key`,

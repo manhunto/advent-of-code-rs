@@ -1,6 +1,6 @@
 use crate::solutions::Solution;
 use itertools::Itertools;
-use std::cmp::Reverse;
+use std::cmp::Ordering;
 
 pub struct Day01;
 
@@ -16,15 +16,11 @@ impl Solution for Day01 {
 
 impl Day01 {
     fn solve(&self, input: &str, order: Order) -> u64 {
-        let mut frequencies: Vec<(u64, usize)> = Self::parse(input)
+        Self::parse(input)
             .into_iter()
             .counts()
             .into_iter()
-            .collect();
-        order.sort(&mut frequencies);
-
-        frequencies
-            .iter()
+            .sorted_by(|frequency, other| order.compare(frequency, other))
             .take(3)
             .map(|(number, _)| number)
             .product()
@@ -41,15 +37,17 @@ enum Order {
 }
 
 impl Order {
-    fn sort(&self, frequencies: &mut [(u64, usize)]) {
-        match self {
-            Order::MostFrequentFirst => {
-                frequencies.sort_by_key(|&(number, count)| (Reverse(count), number))
-            }
-            Order::LeastFrequentFirst => {
-                frequencies.sort_by_key(|&(number, count)| (count, number))
-            }
-        }
+    fn compare(
+        &self,
+        (number, count): &(u64, usize),
+        (other_number, other_count): &(u64, usize),
+    ) -> Ordering {
+        let by_count = match self {
+            Order::MostFrequentFirst => other_count.cmp(count),
+            Order::LeastFrequentFirst => count.cmp(other_count),
+        };
+
+        by_count.then(number.cmp(other_number))
     }
 }
 
