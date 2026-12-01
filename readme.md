@@ -2,7 +2,7 @@
 
 Shortcuts (`task --list`): `task solve | input | output | example | bench | test:day | watch [D=3] [Y=2024]` — in December `D`/`Y` default to today's puzzle; `task submit P=1` asks for confirmation before sending an answer. `task watch` re-runs the day's tests on every save (one-time setup: `cargo install bacon`).
 
-* `cargo run -- -d1 -y2024 solve` - solve puzzle for a given day and year
+* `cargo run -- -d1 -y2024 solve` - solve puzzle for a given day and year (downloads the input first if it is missing)
 * `cargo run -- -d1 -y2024 solve -a1` - solve puzzle for a given day and year and submit answer for part 1 to AoC server
 * `cargo run -- -d1 -y2024 input` - download and save input for given puzzle
 * `cargo run -- -d1 -y2024 output` - download and save your answers for given puzzle

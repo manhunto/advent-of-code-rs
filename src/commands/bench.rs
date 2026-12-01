@@ -1,7 +1,8 @@
 use crate::aoc::expected_result::ExpectedResult;
-use crate::aoc::file_system::{read_input, read_output};
+use crate::aoc::file_system::read_output;
 use crate::aoc::puzzle_day::PuzzleDay;
 use crate::aoc::puzzle_part::PuzzlePart;
+use crate::commands::input::read_or_fetch_input;
 use crate::readme::update_day_row;
 use crate::solutions::solution;
 use anyhow::{Context, bail};
@@ -39,11 +40,7 @@ pub fn bench(puzzle_day: PuzzleDay, update_readme: bool) -> anyhow::Result<()> {
     let year = puzzle_day.year();
     let day = day_number.to_string();
 
-    let input = read_input(&day, year).with_context(|| {
-        format!(
-            "Failed to read input. Download it first: cargo run -- -d{day_number} -y{year} input"
-        )
-    })?;
+    let input = read_or_fetch_input(&puzzle_day)?;
     let expected = read_output(&day, year);
     let solution = solution(puzzle_day);
 

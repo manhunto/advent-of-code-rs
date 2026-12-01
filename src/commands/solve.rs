@@ -1,11 +1,12 @@
 use crate::aoc::client;
 use crate::aoc::day_number::DayNumber;
 use crate::aoc::expected_result::ExpectedResult;
-use crate::aoc::file_system::{read_input, read_invalid, read_output, write_invalid, write_output};
+use crate::aoc::file_system::{read_invalid, read_output, write_invalid, write_output};
 use crate::aoc::invalid_answers::{is_known_invalid, record_invalid};
 use crate::aoc::puzzle_day::PuzzleDay;
 use crate::aoc::puzzle_part::PuzzlePart;
 use crate::aoc::year::Year;
+use crate::commands::input::read_or_fetch_input;
 use crate::solutions::solution;
 use anyhow::Context;
 use aoc_client::SubmissionOutcome;
@@ -16,13 +17,8 @@ pub fn solve(puzzle_day: PuzzleDay, submit_answer: Option<PuzzlePart>) -> anyhow
     let day_number = puzzle_day.day_number();
     let year = puzzle_day.year();
 
+    let input = read_or_fetch_input(&puzzle_day)?;
     let solution = solution(puzzle_day);
-
-    let input = read_input(day_number.to_string().as_str(), year).with_context(|| {
-        format!(
-            "Failed to read input. Download it first: cargo run -- -d{day_number} -y{year} input"
-        )
-    })?;
 
     let expected = read_output(day_number.to_string().as_str(), year);
 
