@@ -17,7 +17,10 @@ pub fn solution(puzzle_day: PuzzleDay) -> Box<dyn Solution> {
     let i: u8 = puzzle_day.day_number().into();
 
     match puzzle_day.year() {
-        Year::Year2026 => panic!("Day not exist"),
+        Year::Year2026 => match i {
+            1 => Box::new(year2026::day01::Day01),
+            _ => panic!("Day not exist"),
+        },
         Year::Year2025 => match i {
             1 => Box::new(year2025::day01::Day01),
             2 => Box::new(year2025::day02::Day02),
