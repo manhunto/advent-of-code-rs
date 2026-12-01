@@ -9,6 +9,11 @@
 * `cargo run -- -d1 -y2024 example` - cache the puzzle page locally and print its example blocks and emphasized values (`--refresh` re-downloads, e.g. after part 1 is solved)
 * `cargo run -- --help` - more info in help
 
+# 2026
+
+| Day | Solved | Part 1 time (ms) | Part 2 time (ms) |
+|-----|:------:|-----------------:|-----------------:|
+
 # 2025
 
 | Day                                                           | Solved | Part 1 time (ms) | Part 2 time (ms) |

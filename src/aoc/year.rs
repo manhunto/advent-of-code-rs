@@ -13,6 +13,8 @@ pub enum Year {
     Year2024 = 2024,
     #[value(name = "2025")]
     Year2025 = 2025,
+    #[value(name = "2026")]
+    Year2026 = 2026,
 }
 
 impl Display for Year {

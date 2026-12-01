@@ -6,6 +6,7 @@ mod year2016;
 mod year2023;
 mod year2024;
 mod year2025;
+mod year2026;
 
 pub trait Solution {
     fn part_one(&self, input: &str) -> String;
@@ -16,6 +17,7 @@ pub fn solution(puzzle_day: PuzzleDay) -> Box<dyn Solution> {
     let i: u8 = puzzle_day.day_number().into();
 
     match puzzle_day.year() {
+        Year::Year2026 => panic!("Day not exist"),
         Year::Year2025 => match i {
             1 => Box::new(year2025::day01::Day01),
             2 => Box::new(year2025::day02::Day02),

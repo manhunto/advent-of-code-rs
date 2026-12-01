@@ -1,7 +1,7 @@
 extern crate core;
 
 use crate::aoc::puzzle_day::PuzzleDay;
-use crate::aoc::year::Year::Year2025;
+use crate::aoc::year::Year::Year2026;
 use crate::commands::bench::bench;
 use crate::commands::example::show_examples;
 use crate::commands::input::download_input;
@@ -96,7 +96,7 @@ fn run(cli: Cli) -> anyhow::Result<()> {
     let command = cli.command.unwrap_or(DEFAULT_CMD);
     let day_number_option = cli.day.map(DayNumber::new);
     let day_number = day_number_option.unwrap_or(DayNumber::new(1));
-    let year = cli.year.unwrap_or(Year2025);
+    let year = cli.year.unwrap_or(Year2026);
 
     let puzzle_day = PuzzleDay::new(day_number, year).map_err(anyhow::Error::msg)?;
 
