@@ -44,6 +44,13 @@ Any Rust code Claude writes or refactors (🟡 implementations, applied reviews,
 follows `docs/code-style.md`: readability first, same shape as the existing solutions, no comments.
 When the owner's feedback reveals a convention, add it to `docs/code-style.md` right away and say so.
 
+**Docs follow the code.** Any change to behaviour, commands, file layout, signatures or conventions
+updates every place that describes it, in the same commit. Grep for the old names, commands and
+snippets and check: `readme.md` ("How to run"), this file, `docs/domain.md`, `docs/code-style.md`,
+`.claude/skills/*/SKILL.md` and their templates, `Taskfile.yml` descriptions, CLI `--help` texts.
+Leave `docs/superpowers/` (historical) alone; `docs/map/` is updated only by `/commit`. Say in the
+report which docs were updated, or that none needed it.
+
 ## When the owner says a solution is ready
 
 1. Run the part's example test: `cargo test yearYYYY::dayNN -- --ignored`.
