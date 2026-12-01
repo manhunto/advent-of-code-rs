@@ -1,8 +1,7 @@
 ---
 name: commit
-description: Commit current changes in this repo's Conventional Commit style; when a day part got solved, update readme stars/timings and the knowledge maps in docs/map.
+description: Commit current changes in this repo's Conventional Commit style; when a day part got solved, update readme stars/timings and the knowledge maps in docs/map. Use ONLY when the owner explicitly asks to commit in this turn - never on your own initiative after finishing work.
 argument-hint: "[message hint]"
-disable-model-invocation: true
 model: sonnet
 context: fork
 background: false

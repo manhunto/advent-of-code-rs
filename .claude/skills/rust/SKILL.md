@@ -1,8 +1,7 @@
 ---
 name: rust
-description: Rust and std documentation on demand while the owner implements - how to do X in Rust, which method/trait/crate API to use, with a small verified generic example. Never puzzle code.
+description: Rust and std documentation on demand - use when the owner asks how to do something in Rust (e.g. "jak w Rust iterować po kluczach mapy"), which method/trait/crate API to use, or what a Rust error/concept means. Small verified generic example. Never puzzle code or puzzle approach.
 argument-hint: "<question>"
-disable-model-invocation: true
 model: sonnet
 ---
 

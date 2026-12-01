@@ -1,8 +1,7 @@
 ---
 name: new-year
-description: Add support for a new Advent of Code year - Year enum variant, solutions module, resources dirs, default year, readme section, commit.
+description: Add support for a new Advent of Code year - use when the owner asks to add/handle a new year. Year enum variant, solutions module, resources dirs, default year, readme section, map file, commit.
 argument-hint: "<year>"
-disable-model-invocation: true
 model: haiku
 context: fork
 background: false

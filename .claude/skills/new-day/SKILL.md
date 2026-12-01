@@ -1,8 +1,7 @@
 ---
 name: new-day
-description: Scaffold an Advent of Code day - solution file from template, registration, input, example test (ignored until solved), readme row, commit. Never writes solution logic.
+description: Scaffold an Advent of Code day - use when the owner asks to add/init/start a day (e.g. "dodaj dzień 2"). Solution file from template, registration, input, example test (ignored until solved), readme row, commit. Never writes solution logic.
 argument-hint: "<day> [year]"
-disable-model-invocation: true
 model: haiku
 context: fork
 background: false

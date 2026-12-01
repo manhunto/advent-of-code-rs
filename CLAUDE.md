@@ -52,7 +52,11 @@ Conventional Commits. Day work: `type(N/YYYY): …` without a leading zero
 (`feat(14/2016): …`, `chore(1/2026): init day`). General/tooling: unscoped (`chore: …`).
 Never push.
 
-## Skills (only the owner starts them)
+## Skills
+
+Claude may start `rust`, `new-day`, `new-year` and `commit` (the latter only when the owner
+explicitly asks to commit). `hint`, `optimize`, `retro` and `rust-review` start only when the
+owner types the slash command — never invoke them yourself.
 
 - `/new-day <day> [year]` — scaffold a day, fetch input and example, ignored example test.
 - `/new-year <year>` — add a year everywhere it is needed.
