@@ -1,7 +1,7 @@
 use crate::aoc::client;
 use crate::aoc::file_system::{puzzle_path, read_puzzle, write_puzzle};
 use crate::aoc::puzzle_day::PuzzleDay;
-use anyhow::Context;
+use anyhow::{Context, bail};
 use regex::Regex;
 use std::sync::LazyLock;
 
@@ -10,7 +10,7 @@ static ARTICLE: LazyLock<Regex> =
 static CODE_BLOCK: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?s)<pre><code>(.*?)</code></pre>").unwrap());
 static EMPHASIZED: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?s)<code><em>(.*?)</em></code>|<em><code>(.*?)</code></em>").unwrap()
+    Regex::new(r"<code><em>([^<]*)</em></code>|<em><code>([^<]*)</code></em>").unwrap()
 });
 static TITLE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"<h2>--- Day \d+: (.*?) ---</h2>").unwrap());
@@ -31,6 +31,9 @@ pub fn show_examples(puzzle_day: PuzzleDay, refresh: bool) -> anyhow::Result<()>
             let html = client.get_puzzle_html().context(
                 "Failed to fetch puzzle. Is the session cookie valid? Run: task session",
             )?;
+            if !is_logged_in(&html) {
+                bail!("Got the logged-out puzzle page (session expired?). Run: task session");
+            }
             write_puzzle(&day, year, &html).context("Failed to cache puzzle")?;
             html
         }
@@ -51,7 +54,7 @@ pub fn show_examples(puzzle_day: PuzzleDay, refresh: bool) -> anyhow::Result<()>
         for (j, block) in part.code_blocks.iter().enumerate() {
             println!("[block {j}]\n{block}");
         }
-        println!("[emphasized] {}", part.emphasized.join(", "));
+        println!("[emphasized] {}", part.emphasized.join(" | "));
     }
 
     Ok(())
@@ -94,6 +97,11 @@ fn parse_parts(html: &str) -> Vec<PartExamples> {
 
 fn parse_title(html: &str) -> Option<String> {
     TITLE.captures(html).map(|c| decode_html(&c[1]))
+}
+
+/// The puzzle `<main>` shows login links (`/auth/...`) only to anonymous visitors.
+fn is_logged_in(html: &str) -> bool {
+    !html.contains(r#"href="/auth/"#)
 }
 
 fn decode_html(s: &str) -> String {
@@ -160,6 +168,30 @@ mod tests {
     #[test]
     fn parse_no_articles() {
         assert!(parse_parts("<html></html>").is_empty());
+    }
+
+    #[test]
+    fn emphasized_answer_after_highlighted_block() {
+        let html = r#"<article class="day-desc">
+<pre><code><em>#</em>..#
+</code></pre>
+<p>The answer is <code><em>142</em></code>.</p>
+</article>"#;
+
+        let parts = parse_parts(html);
+
+        assert_eq!(vec!["#..#"], parts[0].code_blocks);
+        assert_eq!(vec!["142"], parts[0].emphasized);
+    }
+
+    #[test]
+    fn detects_logged_out_page() {
+        assert!(is_logged_in(
+            r#"<p>To begin, <a href="1/input">get your puzzle input</a>.</p>"#
+        ));
+        assert!(!is_logged_in(
+            r#"<p>To play, please identify yourself via one of these services:</p><p><a href="/auth/github">[GitHub]</a></p>"#
+        ));
     }
 
     #[test]

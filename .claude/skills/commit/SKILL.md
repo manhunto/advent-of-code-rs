@@ -31,7 +31,7 @@ Never stage `.env`, inputs, outputs, cached puzzles or anything git-ignored.
 A part is solved when `cargo run --release -- -dN -yYYYY solve` prints its answer with ✅
 (expected answers come from `cargo run -- -dN -yYYYY output`; run it if the part shows ❔).
 
-1. If that part's test has `#[ignore = "unsolved"]` and `cargo test dayNN -- --ignored` passes
+1. If that part's test has `#[ignore = "unsolved"]` and `cargo test yearYYYY::dayNN -- --ignored` passes
    for it, remove the attribute.
 2. Run `cargo run --release -- -dN -yYYYY bench --readme` — it writes stars and median timings
    into `readme.md`. Do not edit those cells by hand.

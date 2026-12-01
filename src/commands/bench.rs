@@ -4,7 +4,7 @@ use crate::aoc::puzzle_day::PuzzleDay;
 use crate::aoc::puzzle_part::PuzzlePart;
 use crate::readme::update_day_row;
 use crate::solutions::solution;
-use anyhow::Context;
+use anyhow::{Context, bail};
 use std::fs;
 use std::time::{Duration, Instant};
 
@@ -53,19 +53,9 @@ pub fn bench(puzzle_day: PuzzleDay, update_readme: bool) -> anyhow::Result<()> {
     print_measurement(2, &part_two);
 
     if update_readme {
-        let stars = [&part_one, &part_two]
-            .iter()
-            .filter(|m| m.solved == Some(true))
-            .count() as u8;
+        let (stars, part_one_ms, part_two_ms) = readme_values(&part_one, &part_two)?;
         let readme = fs::read_to_string(README).context("Failed to read readme.md")?;
-        let updated = update_day_row(
-            &readme,
-            year,
-            day_number,
-            stars,
-            part_one.solved_ms(),
-            part_two.solved_ms(),
-        )?;
+        let updated = update_day_row(&readme, year, day_number, stars, part_one_ms, part_two_ms)?;
         fs::write(README, updated).context("Failed to write readme.md")?;
         println!("readme.md updated");
     }
@@ -96,6 +86,26 @@ fn measure(solve: impl Fn() -> String, expected: &ExpectedResult, part: PuzzlePa
     }
 }
 
+/// Stars and timings for the readme; refuses when an expected answer is unknown, so a
+/// missing `.out` file never wipes an existing row.
+fn readme_values(
+    part_one: &Measurement,
+    part_two: &Measurement,
+) -> anyhow::Result<(u8, Option<f64>, Option<f64>)> {
+    if part_one.solved.is_none() || part_two.solved.is_none() {
+        bail!(
+            "Expected answers unknown (❔), readme not updated. Run `output` first; for a year's last day update the row by hand."
+        );
+    }
+
+    let stars = [part_one, part_two]
+        .iter()
+        .filter(|m| m.solved == Some(true))
+        .count() as u8;
+
+    Ok((stars, part_one.solved_ms(), part_two.solved_ms()))
+}
+
 fn print_measurement(part: u8, m: &Measurement) {
     println!(
         "Part {part}: {} median {:.3}ms ({} runs) {}",
@@ -120,6 +130,26 @@ fn median(durations: &mut [Duration]) -> Duration {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn measurement(solved: Option<bool>) -> Measurement {
+        Measurement {
+            answer: String::from("1"),
+            median: Duration::from_millis(2),
+            runs: 3,
+            solved,
+        }
+    }
+
+    #[test]
+    fn readme_values_need_known_answers() {
+        assert!(readme_values(&measurement(Some(true)), &measurement(None)).is_err());
+
+        let (stars, part_one, part_two) =
+            readme_values(&measurement(Some(true)), &measurement(Some(false))).unwrap();
+        assert_eq!(1, stars);
+        assert_eq!(Some(2.0), part_one);
+        assert_eq!(None, part_two);
+    }
 
     #[test]
     fn median_of_odd_and_even() {

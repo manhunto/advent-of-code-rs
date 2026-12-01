@@ -70,4 +70,4 @@ never comment on how to solve the puzzle.
 
 One short summary for the owner (in the language they used): files created, whether the
 example test is filled or left with placeholders, and how to run it:
-`cargo test dayNN -- --ignored`.
+`cargo test yearYYYY::dayNN -- --ignored`.

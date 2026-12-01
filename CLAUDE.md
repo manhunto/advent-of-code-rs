@@ -6,7 +6,7 @@ Talk to the owner in the language they write in (usually Polish); repo files sta
 
 ## Rules for unsolved puzzles (the three baskets)
 
-A part is unsolved when its readme row has fewer stars than solved parts, or its function
+A part is unsolved when its readme row has fewer stars than the day has parts, or its function
 still returns the template `"0"`.
 
 🟢 **Do it on your own** (reveals nothing about the solution):
@@ -44,7 +44,7 @@ Do not read `docs/map/` unless running `/hint`, `/optimize`, `/rust-review`, `/r
 - `cargo run -- -dN -yYYYY solve | input | output | example [--refresh]`
 - `cargo run --release -- -dN -yYYYY bench [--readme]` — median timings, optionally into readme.
 - `task session` — save the AoC session cookie from the clipboard into `.env`.
-- Unsolved example tests are `#[ignore = "unsolved"]`; run them with `cargo test dayNN -- --ignored`.
+- Unsolved example tests are `#[ignore = "unsolved"]`; run them with `cargo test yearYYYY::dayNN -- --ignored`.
 
 ## Commits
 
