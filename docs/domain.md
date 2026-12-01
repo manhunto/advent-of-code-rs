@@ -38,14 +38,14 @@ Background for working in this repo. Researched 2026-12-01.
 1. `src/solutions/yearYYYY/dayNN.rs` — `pub struct DayNN;` implementing `Solution`
    (`part_one`, `part_two` returning `String`), example tests in `mod tests`.
 2. `src/solutions/yearYYYY/mod.rs` — `pub mod dayNN;`
-3. `src/solutions/mod.rs` — match arm `N => Box::new(yearYYYY::dayNN::DayNN),`
+3. `src/solutions/mod.rs` — line `N => yearYYYY::dayNN::DayNN,` in the year's block of `solutions! { … }`
    (or `DayNN::default()` for stateful days).
 4. `readme.md` — row in the year's table.
 
 ## Anatomy of a year
 
 1. `src/aoc/year.rs` — one variant `#[value(name = "YYYY")] YearYYYY = YYYY,`.
-2. `src/solutions/mod.rs` — `mod yearYYYY;` and a `Year::YearYYYY => match i { … }` block.
+2. `src/solutions/mod.rs` — `mod yearYYYY;` and a `YearYYYY { … }` block in `solutions! { … }`.
 3. `src/solutions/yearYYYY/mod.rs`.
 4. `resources/YYYY/inputs/.gitkeep`, `resources/YYYY/outputs/.gitkeep`.
 5. `readme.md` — `# YYYY` section with an empty table, above the previous year.

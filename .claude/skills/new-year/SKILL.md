@@ -34,12 +34,7 @@ Argument: `$ARGUMENTS` — a four-digit year `YYYY`. Stop if `src/solutions/year
    ```
 2. `src/solutions/mod.rs`:
    - add `mod yearYYYY;` to the module list (sorted);
-   - at the top of the `match puzzle_day.year() {` block in `solution()`, add:
-     ```rust
-     Year::YearYYYY => return Err(not_scaffolded(puzzle_day)),
-     ```
-     (`/new-day` turns it into a `match i { … }` block with the first day; a single-arm
-     `match` would fail clippy.)
+   - at the top of `solutions! { … }`, add an empty block `YearYYYY {}` (`/new-day` fills it).
 3. Create `src/solutions/yearYYYY/mod.rs` as an empty file.
 4. Create `resources/YYYY/inputs/.gitkeep` and `resources/YYYY/outputs/.gitkeep` (empty).
 5. `readme.md`: add above the previous year's `# …` section (copy the header format):

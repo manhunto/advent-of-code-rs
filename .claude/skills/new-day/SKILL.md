@@ -51,15 +51,13 @@ never comment on how to solve the puzzle.
 4. Copy `${CLAUDE_SKILL_DIR}/day_template.rs` to `src/solutions/yearYYYY/dayNN.rs` and
    replace every `DayN` with `DayNN`.
 5. Add `pub mod dayNN;` to `src/solutions/yearYYYY/mod.rs`, keeping the list sorted.
-6. In `src/solutions/mod.rs`, inside the `Year::YearYYYY => match i {` block, add
-   `N => Box::new(yearYYYY::dayNN::DayNN),` right before the `_ => return Err(not_scaffolded(puzzle_day)),` arm.
-   If the year has no days yet, its arm is `Year::YearYYYY => return Err(not_scaffolded(puzzle_day)),` —
-   replace it with:
+6. In `src/solutions/mod.rs`, inside the `YearYYYY { … }` block of `solutions! { … }`, add
+   `N => yearYYYY::dayNN::DayNN,` as the last line (days in ascending order). An empty block
+   `YearYYYY {}` becomes:
    ```rust
-   Year::YearYYYY => match i {
-       N => Box::new(yearYYYY::dayNN::DayNN),
-       _ => return Err(not_scaffolded(puzzle_day)),
-   },
+   YearYYYY {
+       N => yearYYYY::dayNN::DayNN,
+   }
    ```
 7. Choose the example for part 1: usually the first block introduced with "For example".
    If unsure, read the cached HTML around the blocks. The expected answer is normally the
