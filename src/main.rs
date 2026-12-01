@@ -2,6 +2,7 @@ extern crate core;
 
 use crate::aoc::puzzle_day::PuzzleDay;
 use crate::aoc::year::Year::Year2025;
+use crate::commands::bench::bench;
 use crate::commands::example::show_examples;
 use crate::commands::input::download_input;
 use crate::commands::output::download_output;
@@ -15,6 +16,7 @@ use std::process::ExitCode;
 
 mod aoc;
 mod commands;
+mod readme;
 mod solutions;
 mod utils;
 
@@ -51,6 +53,12 @@ enum Command {
     Output {
         #[arg(short, long, help = "Force download even if exists")]
         force: bool,
+    },
+    /// Measures median run time of both parts; optionally writes stars and timings into readme
+    #[clap(short_flag = 'b')]
+    Bench {
+        #[arg(long, help = "Write stars and timings into readme.md")]
+        readme: bool,
     },
     /// Caches the puzzle page locally and prints its example blocks and emphasized values
     #[clap(short_flag = 'e')]
@@ -102,6 +110,10 @@ fn run(cli: Cli) -> anyhow::Result<()> {
             download_input(puzzle_day)
         }
         Command::Output { force } => download_output(day_number_option, year, force),
+        Command::Bench { readme } => {
+            println!("=== Day {} in {} ===", day_number, year);
+            bench(puzzle_day, readme)
+        }
         Command::Example { refresh } => {
             println!("=== Day {} in {} ===", day_number, year);
             show_examples(puzzle_day, refresh)
