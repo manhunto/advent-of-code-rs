@@ -1,0 +1,52 @@
+---
+name: commit
+description: Commit current changes in this repo's Conventional Commit style; when a day part got solved, update readme stars/timings and the knowledge maps in docs/map.
+argument-hint: "[message hint]"
+disable-model-invocation: true
+model: sonnet
+context: fork
+background: false
+---
+
+# Commit
+
+Optional hint from the owner: `$ARGUMENTS`.
+
+## 1. Understand the change
+
+Run `git status`, `git diff` (and `git diff --staged`), `git log --oneline -15`.
+Never stage `.env`, inputs, outputs, cached puzzles or anything git-ignored.
+
+## 2. Message style
+
+- Day work: `type(N/YYYY): summary` — day without leading zero (`feat(14/2016): …`).
+  Types: `feat` (solution/part), `fix`, `perf`, `refactor`, `test`, `chore`.
+- General code or tooling: unscoped (`feat: …`, `refactor: …`, `chore: …`, `docs: …`).
+- Lowercase imperative summary, no trailing period. Body only if it adds information.
+- End with a blank line and `Co-Authored-By: Claude <noreply@anthropic.com>`.
+- One commit; split only when the diff obviously mixes unrelated changes. Never push.
+
+## 3. When a day part became solved
+
+A part is solved when `cargo run --release -- -dN -yYYYY solve` prints its answer with ✅
+(expected answers come from `cargo run -- -dN -yYYYY output`; run it if the part shows ❔).
+
+1. If that part's test has `#[ignore = "unsolved"]` and `cargo test dayNN -- --ignored` passes
+   for it, remove the attribute.
+2. Run `cargo run --release -- -dN -yYYYY bench --readme` — it writes stars and median timings
+   into `readme.md`. Do not edit those cells by hand.
+3. Update the day's row in `docs/map/YYYY.md` (create the row if missing, keep columns
+   `Day | Title | Approach / techniques | Utils & crates used | Notes`):
+   - Approach: terse technique keywords of how the code solves the **solved** parts only.
+   - Utils & crates: `crate::utils` modules and external crates actually used.
+   - Notes: **facts only** — timing ≥ 100 ms, "Part 2 unsolved", stateful struct.
+     Never a diagnosis (why it is slow, what is wrong, what would be better).
+
+## 4. When `src/utils/` changed
+
+Update `docs/map/utils.md`: the module's entry (purpose, types, key API as short signatures,
+"Good for", "Used in" as `YYYY/dayNN`). New module → new entry in the same format.
+
+## 5. Finish
+
+Run `task checks`; it must pass before committing. Report the commit hash and message.
