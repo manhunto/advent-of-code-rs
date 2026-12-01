@@ -5,7 +5,10 @@ pub fn pairs<T>(list: Vec<T>) -> Vec<(T, T)>
 where
     T: Clone,
 {
-    list.into_iter().tuple_combinations().collect()
+    list.into_iter()
+        .array_combinations()
+        .map(|[a, b]| (a, b))
+        .collect()
 }
 
 pub fn unique_pairs<T>(list: Vec<T>, how_many_pairs: usize) -> Vec<Vec<(T, T)>>

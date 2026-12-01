@@ -17,12 +17,10 @@ const NUM_PAD: &str = r#"789
 456
 123
 .0A"#;
-const NUM_PAD_ELEMENTS: [u8; 11] = [
-    b'0', b'1', b'2', b'3', b'4', b'5', b'6', b'7', b'8', b'9', b'A',
-];
+const NUM_PAD_ELEMENTS: [u8; 11] = *b"0123456789A";
 const KEY_PAD: &str = r#".^A
 <v>"#;
-const KEY_PAD_ELEMENTS: [u8; 5] = [b'^', b'v', b'<', b'>', b'A'];
+const KEY_PAD_ELEMENTS: [u8; 5] = *b"^v<>A";
 
 pub struct Day21;
 

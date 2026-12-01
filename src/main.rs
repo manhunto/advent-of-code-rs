@@ -9,7 +9,7 @@ use aoc::day_number::DayNumber;
 use aoc::puzzle_part::PuzzlePart;
 use aoc::year::Year;
 use clap::{Parser, Subcommand};
-use dotenv::dotenv;
+use dotenvy::dotenv;
 
 mod aoc;
 mod commands;

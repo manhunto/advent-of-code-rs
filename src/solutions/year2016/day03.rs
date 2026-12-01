@@ -35,8 +35,8 @@ impl Day03 {
         }
 
         for col in &cols {
-            for chunk in col.chunks_exact(3) {
-                all_triangles.push([chunk[0], chunk[1], chunk[2]]);
+            for chunk in col.as_chunks::<3>().0 {
+                all_triangles.push(*chunk);
             }
         }
 

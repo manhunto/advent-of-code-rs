@@ -75,7 +75,7 @@ fn last_number_with_words(words: &str) -> u32 {
             return c.to_digit(10).unwrap();
         }
 
-        let from = 0.max(i - 1);
+        let from = i.saturating_sub(1);
         let to = (i + 4).min(words.len());
 
         if let Some(digit) = recognize_number_in_words(&words[from..to]) {

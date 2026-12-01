@@ -65,8 +65,8 @@ impl Day21 {
     fn all_player_loadouts(&self) -> impl Iterator<Item = Loadout> {
         let (weapons, armors, rings) = self.parse_shop();
 
-        iproduct!(weapons, armors, rings.into_iter().tuple_combinations())
-            .map(|(w, a, (r1, r2))| Loadout::new(w, a, [r1, r2]))
+        iproduct!(weapons, armors, rings.into_iter().array_combinations())
+            .map(|(w, a, [r1, r2])| Loadout::new(w, a, [r1, r2]))
     }
 
     fn parse_shop(&self) -> (Vec<Item>, Vec<Item>, Vec<Item>) {

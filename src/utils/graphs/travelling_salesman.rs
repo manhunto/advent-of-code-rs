@@ -39,8 +39,8 @@ impl<T: PartialEq + Eq + Hash> TravellingSalesman<T> {
         self.graph
             .nodes()
             .iter()
-            .tuple_combinations()
-            .flat_map(|(from, to)| self.all_paths_between(from, to))
+            .array_combinations()
+            .flat_map(|[from, to]| self.all_paths_between(from, to))
             .collect()
     }
 

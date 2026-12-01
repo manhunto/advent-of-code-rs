@@ -11,8 +11,8 @@ pub struct Day09;
 impl Solution for Day09 {
     fn part_one(&self, input: &str) -> String {
         self.parse(input)
-            .tuple_combinations()
-            .map(|(a, b)| SurfaceRange::from((a, b)).area())
+            .array_combinations()
+            .map(|[a, b]| SurfaceRange::from((a, b)).area())
             .max()
             .unwrap()
             .to_string()
@@ -23,8 +23,8 @@ impl Solution for Day09 {
         let region: FilledRegion = points.clone().collect::<Polygon>().into();
 
         points
-            .tuple_combinations()
-            .filter_map(|(a, b)| {
+            .array_combinations()
+            .filter_map(|[a, b]| {
                 let rectangle = Polygon::rectangle(a, b);
                 if region.is_inside(&rectangle) {
                     return Some(SurfaceRange::from((a, b)).area());

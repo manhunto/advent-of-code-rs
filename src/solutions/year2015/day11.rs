@@ -96,8 +96,8 @@ impl<const N: usize> Password<N> {
     }
 
     fn not_contains_ambiguous_letters(&self) -> bool {
-        for i in 0..N {
-            if Self::is_letter_ambiguous(self.chars[i]) {
+        for &c in &self.chars {
+            if Self::is_letter_ambiguous(c) {
                 return false;
             }
         }
