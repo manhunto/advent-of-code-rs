@@ -4,3 +4,12 @@
 /resources/*/inputs/*.in
 /resources/*/outputs/*.out
 .env
+.env.*
+!.env.example
+.claude/settings.local.json
+.superpowers/
+docs/superpowers/
+/resources/*/puzzles/*.html
+/resources/*/invalid/*
+.vscode/
+*.swp
