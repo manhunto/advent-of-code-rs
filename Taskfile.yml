@@ -22,6 +22,10 @@ tasks:
   test:
     cmds:
       - cargo test
+  session:
+    desc: Save AoC session cookie from clipboard (or arg) into .env
+    cmds:
+      - ./scripts/aoc-session.sh {{.CLI_ARGS}}
   checks:
     desc: Run all checks
     cmds:
