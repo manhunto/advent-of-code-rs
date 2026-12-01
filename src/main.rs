@@ -3,7 +3,6 @@
 extern crate core;
 
 use crate::aoc::puzzle_day::PuzzleDay;
-use crate::aoc::year::Year::Year2026;
 use crate::commands::bench::bench;
 use crate::commands::example::show_examples;
 use crate::commands::input::download_input;
@@ -12,6 +11,7 @@ use crate::commands::solve::solve;
 use aoc::day_number::DayNumber;
 use aoc::puzzle_part::PuzzlePart;
 use aoc::year::Year;
+use chrono::Utc;
 use clap::{Parser, Subcommand};
 use dotenvy::dotenv;
 use std::process::ExitCode;
@@ -34,7 +34,11 @@ struct Cli {
     #[clap(short, long)]
     #[arg(value_parser = clap::builder::ValueParser::new(parse_day), help = "A number between 1 and 25")]
     day: Option<u8>,
-    #[clap(short, long)]
+    #[clap(
+        short,
+        long,
+        help = "Defaults to the year of today's puzzle (AoC time, UTC-5)"
+    )]
     year: Option<Year>,
 }
 
@@ -82,6 +86,20 @@ fn parse_day(s: &str) -> Result<u8, String> {
     }
 }
 
+fn puzzle_day(day: Option<u8>, year: Option<Year>) -> Result<PuzzleDay, String> {
+    let today = PuzzleDay::today(Utc::now());
+
+    match (day, year, today) {
+        (Some(day), Some(year), _) => PuzzleDay::new(DayNumber::new(day), year),
+        (Some(day), None, today) => {
+            today.and_then(|today| PuzzleDay::new(DayNumber::new(day), today.year()))
+        }
+        (None, None, today) => today,
+        (None, Some(year), Ok(today)) if today.year() == year => Ok(today),
+        (None, Some(year), _) => PuzzleDay::new(DayNumber::new(1), year),
+    }
+}
+
 fn main() -> ExitCode {
     dotenv().ok();
 
@@ -97,10 +115,9 @@ fn main() -> ExitCode {
 fn run(cli: Cli) -> anyhow::Result<()> {
     let command = cli.command.unwrap_or(DEFAULT_CMD);
     let day_number_option = cli.day.map(DayNumber::new);
-    let day_number = day_number_option.unwrap_or(DayNumber::new(1));
-    let year = cli.year.unwrap_or(Year2026);
-
-    let puzzle_day = PuzzleDay::new(day_number, year).map_err(anyhow::Error::msg)?;
+    let puzzle_day = puzzle_day(cli.day, cli.year).map_err(anyhow::Error::msg)?;
+    let day_number = puzzle_day.day_number();
+    let year = puzzle_day.year();
 
     match command {
         Command::Solve { submit_answer } => {

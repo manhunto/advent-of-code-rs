@@ -17,6 +17,16 @@ pub enum Year {
     Year2026 = 2026,
 }
 
+impl TryFrom<i32> for Year {
+    type Error = String;
+
+    fn try_from(value: i32) -> Result<Self, Self::Error> {
+        Self::from_str(&value.to_string(), false).map_err(|_| {
+            format!("Year {value} is not supported yet. Add it with /new-year {value}")
+        })
+    }
+}
+
 impl Display for Year {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", *self as u16)
@@ -32,6 +42,12 @@ mod tests {
         assert_eq!("2024", Year::Year2024.to_string());
         assert_eq!(Ok(Year::Year2016), Year::from_str("2016", false));
         assert!(Year::from_str("2017", false).is_err());
+    }
+
+    #[test]
+    fn year_from_number() {
+        assert_eq!(Ok(Year::Year2025), Year::try_from(2025));
+        assert!(Year::try_from(2017).is_err());
     }
 
     #[test]

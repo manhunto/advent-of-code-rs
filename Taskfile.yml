@@ -1,12 +1,17 @@
 version: '3.40'
 
 vars:
-  # Advent of Code defaults: in December today's day of the current year, otherwise day 1 of last year.
-  Y:
-    sh: '[ "$(date +%m)" = "12" ] && date +%Y || echo $(( $(date +%Y) - 1 ))'
-  D:
-    sh: '[ "$(date +%m)" = "12" ] && date +%-d || echo 1'
-  DAY_ARGS: '-d{{.D}} -y{{.Y}}'
+  # Without D/Y the CLI picks today's puzzle itself; DAY_ARGS only forwards what was given.
+  D: ''
+  Y: ''
+  DAY_ARGS: '{{if .D}}-d{{.D}}{{end}} {{if .Y}}-y{{.Y}}{{end}}'
+  # Test filters need concrete values: same rule as the CLI (AoC time is UTC-5; outside December
+  # day 1 of last year; after the last puzzle (12 from 2025) its last day).
+  TODAY_Y:
+    sh: '[ "$(TZ=EST5 date +%m)" = "12" ] && TZ=EST5 date +%Y || echo $(( $(TZ=EST5 date +%Y) - 1 ))'
+  TODAY_D:
+    sh: 'd=$(TZ=EST5 date +%-d); [ "$(TZ=EST5 date +%m)" = "12" ] && echo $(( d > 12 ? 12 : d )) || echo 1'
+  TEST_FILTER: 'year{{.Y | default .TODAY_Y}}::day{{printf "%02d" (atoi (.D | default .TODAY_D))}}'
 
 tasks:
   solve:
@@ -32,15 +37,15 @@ tasks:
   test:day:
     desc: Run all tests of day D in year Y, including ignored (unsolved) ones
     cmds:
-      - cargo test year{{.Y}}::day{{printf "%02d" (atoi .D)}} -- --include-ignored
+      - cargo test {{.TEST_FILTER}} -- --include-ignored
   watch:
     desc: Re-run all tests of day D in year Y (including unsolved) on every save (needs `cargo install bacon`)
     interactive: true
     cmds:
-      - bacon day -- year{{.Y}}::day{{printf "%02d" (atoi .D)}} -- --include-ignored
+      - bacon day -- {{.TEST_FILTER}} -- --include-ignored
   submit:
     desc: Submit the answer for part P (1 or 2) of day D in year Y — asks for confirmation
-    prompt: Submit part {{.P}} of day {{.D}}/{{.Y}} to adventofcode.com?
+    prompt: Submit part {{.P}} of day {{.D | default .TODAY_D}}/{{.Y | default .TODAY_Y}} to adventofcode.com?
     requires:
       vars: [P]
     cmds:

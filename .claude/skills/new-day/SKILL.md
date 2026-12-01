@@ -23,8 +23,8 @@ allowed-tools:
 
 # New day
 
-Arguments: `$ARGUMENTS` — `<day> [year]`. If the year is missing, use the default year from
-`src/main.rs` (`cli.year.unwrap_or(YearYYYY)`). `NN` below = day with two digits, `N` = day
+Arguments: `$ARGUMENTS` — `<day> [year]`. If the year is missing, use the last variant of
+`enum Year` in `src/aoc/year.rs`. `NN` below = day with two digits, `N` = day
 without leading zero.
 
 You do scaffolding only. **Never write anything inside `part_one` / `part_two` bodies** and

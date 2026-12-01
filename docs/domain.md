@@ -29,6 +29,8 @@ Background for working in this repo. Researched 2026-12-01.
 
 - 2015–2024: 25 days. From 2025: 12 days (`PuzzleDay::day_range_for_year`).
 - Puzzles unlock at midnight EST (06:00 CET).
+- Without `-d`/`-y` the CLI picks today's puzzle (`PuzzleDay::today`, AoC time UTC-5): in
+  December today's day (capped at the year's last puzzle), otherwise day 1 of last year.
 
 ## Anatomy of a day
 
@@ -45,8 +47,7 @@ Background for working in this repo. Researched 2026-12-01.
 2. `src/solutions/mod.rs` — `mod yearYYYY;` and a `Year::YearYYYY => match i { … }` block.
 3. `src/solutions/yearYYYY/mod.rs`.
 4. `resources/YYYY/inputs/.gitkeep`, `resources/YYYY/outputs/.gitkeep`.
-5. `src/main.rs` — default year (`use …::YearYYYY` and `unwrap_or(YearYYYY)`).
-6. `readme.md` — `# YYYY` section with an empty table, above the previous year.
+5. `readme.md` — `# YYYY` section with an empty table, above the previous year.
 
 ## Knowledge maps (`docs/map/`)
 
