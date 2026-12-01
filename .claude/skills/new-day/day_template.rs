@@ -16,10 +16,11 @@ impl Solution for DayN {
 mod tests {
     use super::*;
 
-    const EXAMPLE: &str = r#""#;
+    const EXAMPLE: &str = r#"__EXAMPLE__"#;
 
     #[test]
+    #[ignore = "unsolved"]
     fn part_one_example() {
-        assert_eq!("0", DayN.part_one(EXAMPLE));
+        assert_eq!("__EXPECTED__", DayN.part_one(EXAMPLE));
     }
 }
