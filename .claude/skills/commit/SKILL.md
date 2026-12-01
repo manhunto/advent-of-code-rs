@@ -46,8 +46,7 @@ A part is solved when `cargo run --release -- -dN -yYYYY solve` prints its answe
 
 1. If that part's test has `#[ignore = "unsolved"]` and `cargo test yearYYYY::dayNN -- --ignored` passes
    for it, remove the attribute.
-2. Run `cargo run --release -- -dN -yYYYY bench --readme` — it writes stars and median timings
-   into `readme.md`. Do not edit those cells by hand.
+2. Refresh the readme row (see "Readme timings" below).
 3. Update the day's row in `docs/map/YYYY.md` (create the file with the same header as the
    other years and/or the row if missing, keep columns
    `Day | Title | Approach / techniques | Utils & crates used | Notes`):
@@ -60,6 +59,17 @@ A part is solved when `cargo run --release -- -dN -yYYYY solve` prints its answe
 
 Update `docs/map/utils.md`: the module's entry (purpose, types, key API as short signatures,
 "Good for", "Used in" as `YYYY/dayNN`). New module → new entry in the same format.
+Then refresh the readme rows of every day listed in "Used in" of the changed modules
+(see below). This can take a while for slow days — say how many days you are re-measuring.
+
+## Readme timings (part of the same commit)
+
+Whenever the commit touches a day's solution code — a newly solved part, but also `fix`,
+`perf` or `refactor` of `src/solutions/yearYYYY/dayNN.rs` — or a util that day uses, run
+`cargo run --release -- -dN -yYYYY bench --readme` for that day and **include the readme change
+in the same commit**. Never make a separate "update readme timings" commit. Do not edit the
+stars/timing cells by hand. If bench refuses (part 1 shows ❔), run
+`cargo run -- -dN -yYYYY output` first; if it still refuses, commit without it and say so.
 
 ## 5. Finish
 
