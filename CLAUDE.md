@@ -58,8 +58,9 @@ Never push.
 - `/new-year <year>` — add a year everywhere it is needed.
 - `/commit` — commit in repo style; updates readme timings and `docs/map/`.
 - `/hint [rung] [day] [year]` — escalating puzzle hints, never code.
-- `/optimize [day] [year]` — escalating performance hints for a working solution.
+- `/optimize [rung] [day] [year]` — escalating performance hints for a working solution.
 - `/rust-review [file | day year]` — idiomatic Rust, value objects, extraction to `utils/`.
 - `/retro [day] [year]` — after both parts are solved: alternatives and lessons.
+- `/rust <question>` — Rust/std documentation on demand (generic examples, never puzzle code).
 
 @docs/domain.md

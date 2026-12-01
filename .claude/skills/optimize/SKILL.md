@@ -18,7 +18,8 @@ say so and suggest `/hint` instead.
 ## Measure first
 
 Run `cargo run --release -- -dN -yYYYY bench`. Read the code. Find where the time goes by
-reasoning about complexity and, if useful, by temporarily timing sections (revert afterwards).
+reasoning about complexity. Never edit the owner's code to measure it (it may hold
+uncommitted work); if you need instrumentation, ask first and suggest what the owner could time.
 
 ## The ladder
 

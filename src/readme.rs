@@ -38,6 +38,14 @@ pub fn update_day_row(
         .map(|line| split_cells(line))
         .collect();
 
+    let columns = table[0].len();
+    if let Some(bad) = table.iter().position(|cells| cells.len() != columns) {
+        bail!(
+            "Malformed row in '{heading}' table: {}",
+            lines[table_start + bad]
+        );
+    }
+
     let link = format!("(src/solutions/year{year}/day{day}.rs)");
     let Some(row) = table
         .iter_mut()
@@ -205,6 +213,13 @@ mod tests {
     fn missing_row_is_error() {
         assert!(update_day_row(README, Year::Year2025, DayNumber::new(9), 2, None, None).is_err());
         assert!(update_day_row(README, Year::Year2016, DayNumber::new(1), 2, None, None).is_err());
+    }
+
+    #[test]
+    fn malformed_row_is_error() {
+        let broken = README.replace("|            0.508 |            0.853 |", "|");
+
+        assert!(update_day_row(&broken, Year::Year2024, DayNumber::new(2), 2, None, None).is_err());
     }
 
     #[test]

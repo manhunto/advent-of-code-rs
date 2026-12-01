@@ -6,6 +6,20 @@ disable-model-invocation: true
 model: haiku
 context: fork
 background: false
+allowed-tools:
+  - Read
+  - Edit
+  - Write
+  - Bash(cargo run:*)
+  - Bash(cargo test:*)
+  - Bash(task checks)
+  - Bash(git status:*)
+  - Bash(git diff:*)
+  - Bash(git log:*)
+  - Bash(git add:*)
+  - Bash(git commit:*)
+  - Bash(mkdir:*)
+  - Bash(touch:*)
 ---
 
 # New day
@@ -21,10 +35,24 @@ never comment on how to solve the puzzle.
 
 1. Stop with a message if `src/solutions/yearYYYY/dayNN.rs` already exists, or if
    `src/solutions/yearYYYY/` does not exist (tell the owner to run `/new-year YYYY`).
-2. Copy `${CLAUDE_SKILL_DIR}/day_template.rs` to `src/solutions/yearYYYY/dayNN.rs` and
+2. Run `cargo run -- -dN -yYYYY input` (works before the day is registered). If it prints
+   `Day not unlocked yet.` or an error, **stop without creating anything** and report it.
+3. Run `cargo run -- -dN -yYYYY example`. Output format:
+   ```
+   Cached: resources/YYYY/puzzles/NN.html
+   Title: <title>
+   --- Part 1 ---
+   [block 0]
+   <code block>
+   [emphasized] <value> | <value> | ...
+   --- Part 2 ---        (only if part 1 is already solved on the site)
+   ...
+   ```
+   If it fails, continue with placeholders in the test and `?` as the title, and report it.
+4. Copy `${CLAUDE_SKILL_DIR}/day_template.rs` to `src/solutions/yearYYYY/dayNN.rs` and
    replace every `DayN` with `DayNN`.
-3. Add `pub mod dayNN;` to `src/solutions/yearYYYY/mod.rs`, keeping the list sorted.
-4. In `src/solutions/mod.rs`, inside the `Year::YearYYYY => match i {` block, add
+5. Add `pub mod dayNN;` to `src/solutions/yearYYYY/mod.rs`, keeping the list sorted.
+6. In `src/solutions/mod.rs`, inside the `Year::YearYYYY => match i {` block, add
    `N => Box::new(yearYYYY::dayNN::DayNN),` right before the `_ => panic!(...)` arm.
    If the year has no days yet, its arm is `Year::YearYYYY => panic!("Day not exist"),` —
    replace it with:
@@ -34,20 +62,6 @@ never comment on how to solve the puzzle.
        _ => panic!("Day not exist"),
    },
    ```
-5. Run `cargo run -- -dN -yYYYY input`.
-6. Run `cargo run -- -dN -yYYYY example`. Output format:
-   ```
-   Cached: resources/YYYY/puzzles/NN.html
-   Title: <title>
-   --- Part 1 ---
-   [block 0]
-   <code block>
-   [emphasized] <values>
-   --- Part 2 ---        (only if part 1 is already solved on the site)
-   ...
-   ```
-   If it prints `Day not unlocked yet.` or an error, keep the placeholders, finish the other
-   steps and report it.
 7. Choose the example for part 1: usually the first block introduced with "For example".
    If unsure, read the cached HTML around the blocks. The expected answer is normally the
    **last** emphasized value of that part. Replace `__EXAMPLE__` with the block (verbatim,
@@ -57,6 +71,7 @@ never comment on how to solve the puzzle.
    `#[ignore = "unsolved"]`; add a second constant `EXAMPLE_2` only if part 2 uses a different block).
 9. Add a row to the `# YYYY` table in `readme.md`, in day order, matching existing rows:
    `| [Day N: <Title>](src/solutions/yearYYYY/dayNN.rs) |  | - | - |`
+   If there was no `Title:` line, use `?` as the title and mention it in the report.
 10. Run `task checks`. It must pass (example tests are ignored, so `"0"` is fine).
 11. Commit only the files above:
     ```

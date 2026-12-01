@@ -6,6 +6,20 @@ disable-model-invocation: true
 model: sonnet
 context: fork
 background: false
+allowed-tools:
+  - Read
+  - Edit
+  - Write
+  - Bash(cargo run:*)
+  - Bash(cargo test:*)
+  - Bash(task checks)
+  - Bash(git status:*)
+  - Bash(git diff:*)
+  - Bash(git log:*)
+  - Bash(git add:*)
+  - Bash(git commit:*)
+  - Bash(mkdir:*)
+  - Bash(touch:*)
 ---
 
 # Commit
@@ -35,7 +49,8 @@ A part is solved when `cargo run --release -- -dN -yYYYY solve` prints its answe
    for it, remove the attribute.
 2. Run `cargo run --release -- -dN -yYYYY bench --readme` — it writes stars and median timings
    into `readme.md`. Do not edit those cells by hand.
-3. Update the day's row in `docs/map/YYYY.md` (create the row if missing, keep columns
+3. Update the day's row in `docs/map/YYYY.md` (create the file with the same header as the
+   other years and/or the row if missing, keep columns
    `Day | Title | Approach / techniques | Utils & crates used | Notes`):
    - Approach: terse technique keywords of how the code solves the **solved** parts only.
    - Utils & crates: `crate::utils` modules and external crates actually used.

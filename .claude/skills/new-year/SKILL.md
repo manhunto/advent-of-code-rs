@@ -6,6 +6,20 @@ disable-model-invocation: true
 model: haiku
 context: fork
 background: false
+allowed-tools:
+  - Read
+  - Edit
+  - Write
+  - Bash(cargo run:*)
+  - Bash(cargo test:*)
+  - Bash(task checks)
+  - Bash(git status:*)
+  - Bash(git diff:*)
+  - Bash(git log:*)
+  - Bash(git add:*)
+  - Bash(git commit:*)
+  - Bash(mkdir:*)
+  - Bash(touch:*)
 ---
 
 # New year
@@ -39,8 +53,16 @@ Argument: `$ARGUMENTS` — a four-digit year `YYYY`. Stop if `src/solutions/year
    |-----|:------:|-----------------:|-----------------:|
 
    ```
-7. Run `task checks`. It must pass.
-8. Commit:
+7. Create `docs/map/YYYY.md`:
+   ```
+   <!-- Maintained by the /commit skill. Facts only: no hints, no diagnoses. -->
+   # YYYY
+
+   | Day | Title | Approach / techniques | Utils & crates used | Notes |
+   |---|---|---|---|---|
+   ```
+8. Run `task checks`. It must pass.
+9. Commit:
    ```
    feat: handle YYYY year
 
