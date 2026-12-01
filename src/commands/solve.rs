@@ -1,7 +1,7 @@
 use crate::aoc::client;
 use crate::aoc::day_number::DayNumber;
 use crate::aoc::expected_result::ExpectedResult;
-use crate::aoc::file_system::{read_input, read_invalid, read_output, write_invalid};
+use crate::aoc::file_system::{read_input, read_invalid, read_output, write_invalid, write_output};
 use crate::aoc::invalid_answers::{is_known_invalid, record_invalid};
 use crate::aoc::puzzle_day::PuzzleDay;
 use crate::aoc::puzzle_part::PuzzlePart;
@@ -79,7 +79,13 @@ fn submit_answer_function(
 
         match outcome {
             Ok(o) => match o {
-                SubmissionOutcome::Correct => println!("✅ Answer is correct"),
+                SubmissionOutcome::Correct => {
+                    println!("✅ Answer is correct");
+                    let expected = read_output(&day, year).with_part(part.clone(), &answer);
+                    write_output(&day, year, expected)
+                        .context("Failed to save the correct answer")?;
+                    println!("Answer saved to outputs");
+                }
                 SubmissionOutcome::Incorrect => {
                     println!("❌ Answer is incorrect. Try again");
                     write_invalid(&day, year, &record_invalid(&invalid, &part, &answer))

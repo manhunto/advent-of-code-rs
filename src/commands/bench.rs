@@ -86,16 +86,14 @@ fn measure(solve: impl Fn() -> String, expected: &ExpectedResult, part: PuzzlePa
     }
 }
 
-/// Stars and timings for the readme; refuses when an expected answer is unknown, so a
-/// missing `.out` file never wipes an existing row.
+/// Stars and timings for the readme. Refuses when part 1's expected answer is unknown, so a
+/// missing `.out` file never wipes an existing row; an unknown part 2 counts as unsolved.
 fn readme_values(
     part_one: &Measurement,
     part_two: &Measurement,
 ) -> anyhow::Result<(u8, Option<f64>, Option<f64>)> {
-    if part_one.solved.is_none() || part_two.solved.is_none() {
-        bail!(
-            "Expected answers unknown (❔), readme not updated. Run `output` first; for a year's last day update the row by hand."
-        );
+    if part_one.solved.is_none() {
+        bail!("Expected answer for part 1 unknown (❔), readme not updated. Run `output` first.");
     }
 
     let stars = [part_one, part_two]
@@ -142,7 +140,12 @@ mod tests {
 
     #[test]
     fn readme_values_need_known_answers() {
-        assert!(readme_values(&measurement(Some(true)), &measurement(None)).is_err());
+        assert!(readme_values(&measurement(None), &measurement(Some(true))).is_err());
+
+        let (stars, _, part_two) =
+            readme_values(&measurement(Some(true)), &measurement(None)).unwrap();
+        assert_eq!(1, stars);
+        assert_eq!(None, part_two);
 
         let (stars, part_one, part_two) =
             readme_values(&measurement(Some(true)), &measurement(Some(false))).unwrap();
