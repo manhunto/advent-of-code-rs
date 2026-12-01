@@ -1,10 +1,25 @@
 use crate::solutions::Solution;
+use std::cmp::Reverse;
+use std::collections::HashMap;
 
 pub struct Day01;
 
 impl Solution for Day01 {
-    fn part_one(&self, _input: &str) -> String {
-        String::from("0")
+    fn part_one(&self, input: &str) -> String {
+        let mut map: HashMap<&str, u16> = HashMap::new();
+
+        for line in input.lines() {
+            map.entry(line).and_modify(|v| *v += 1).or_insert(1);
+        }
+        let mut sorted: Vec<_> = map.iter().collect();
+        sorted.sort_by_key(|&(k, v)| (Reverse(*v), *k));
+
+        sorted
+            .iter()
+            .take(3)
+            .map(|(k, _)| k.parse::<usize>().unwrap())
+            .product::<usize>()
+            .to_string()
     }
 
     fn part_two(&self, _input: &str) -> String {
@@ -39,7 +54,6 @@ mod tests {
 76"#;
 
     #[test]
-    #[ignore = "unsolved"]
     fn part_one_example() {
         assert_eq!("186276", Day01.part_one(EXAMPLE));
     }
