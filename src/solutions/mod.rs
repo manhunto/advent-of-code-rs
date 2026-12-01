@@ -1,6 +1,7 @@
 use crate::aoc::puzzle_day::PuzzleDay;
 use crate::aoc::puzzle_part::PuzzlePart;
 use crate::aoc::year::Year;
+use anyhow::anyhow;
 use std::fmt::Display;
 
 mod year2015;
@@ -28,13 +29,13 @@ impl<S: Solution> Answers for S {
     }
 }
 
-pub fn solution(puzzle_day: PuzzleDay) -> Box<dyn Answers> {
+pub fn solution(puzzle_day: &PuzzleDay) -> anyhow::Result<Box<dyn Answers>> {
     let i: u8 = puzzle_day.day_number().into();
 
-    match puzzle_day.year() {
+    Ok(match puzzle_day.year() {
         Year::Year2026 => match i {
             1 => Box::new(year2026::day01::Day01),
-            _ => panic!("Day not exist"),
+            _ => return Err(not_scaffolded(puzzle_day)),
         },
         Year::Year2025 => match i {
             1 => Box::new(year2025::day01::Day01),
@@ -48,7 +49,7 @@ pub fn solution(puzzle_day: PuzzleDay) -> Box<dyn Answers> {
             9 => Box::new(year2025::day09::Day09),
             10 => Box::new(year2025::day10::Day10),
             11 => Box::new(year2025::day11::Day11),
-            _ => panic!("Day not exist"),
+            _ => return Err(not_scaffolded(puzzle_day)),
         },
         Year::Year2024 => match i {
             1 => Box::new(year2024::day01::Day01),
@@ -76,7 +77,7 @@ pub fn solution(puzzle_day: PuzzleDay) -> Box<dyn Answers> {
             23 => Box::new(year2024::day23::Day23),
             24 => Box::new(year2024::day24::Day24),
             25 => Box::new(year2024::day25::Day25),
-            _ => panic!("Day not exist"),
+            _ => return Err(not_scaffolded(puzzle_day)),
         },
         Year::Year2023 => match i {
             1 => Box::new(year2023::day01::Day01),
@@ -104,7 +105,7 @@ pub fn solution(puzzle_day: PuzzleDay) -> Box<dyn Answers> {
             23 => Box::new(year2023::day23::Day23),
             24 => Box::new(year2023::day24::Day24),
             25 => Box::new(year2023::day25::Day25),
-            _ => panic!("Day not exist"),
+            _ => return Err(not_scaffolded(puzzle_day)),
         },
         Year::Year2016 => match i {
             1 => Box::new(year2016::day01::Day01),
@@ -121,7 +122,7 @@ pub fn solution(puzzle_day: PuzzleDay) -> Box<dyn Answers> {
             12 => Box::new(year2016::day12::Day12),
             13 => Box::new(year2016::day13::Day13::default()),
             14 => Box::new(year2016::day14::Day14),
-            _ => panic!("Day not exist"),
+            _ => return Err(not_scaffolded(puzzle_day)),
         },
         Year::Year2015 => match i {
             1 => Box::new(year2015::day01::Day01),
@@ -149,7 +150,14 @@ pub fn solution(puzzle_day: PuzzleDay) -> Box<dyn Answers> {
             23 => Box::new(year2015::day23::Day23),
             24 => Box::new(year2015::day24::Day24),
             25 => Box::new(year2015::day25::Day25),
-            _ => panic!("Day not exist"),
+            _ => return Err(not_scaffolded(puzzle_day)),
         },
-    }
+    })
+}
+
+fn not_scaffolded(puzzle_day: &PuzzleDay) -> anyhow::Error {
+    let day: u8 = puzzle_day.day_number().into();
+    let year = puzzle_day.year();
+
+    anyhow!("Day {day}/{year} has no solution file yet. Scaffold it with: /new-day {day} {year}")
 }

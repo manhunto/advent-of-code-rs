@@ -17,8 +17,8 @@ pub fn solve(puzzle_day: PuzzleDay, submit_answer: Option<PuzzlePart>) -> anyhow
     let day_number = puzzle_day.day_number();
     let year = puzzle_day.year();
 
+    let solution = solution(&puzzle_day)?;
     let input = read_or_fetch_input(&puzzle_day)?;
-    let solution = solution(puzzle_day);
 
     let expected = read_output(day_number.to_string().as_str(), year);
 

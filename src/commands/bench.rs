@@ -40,9 +40,9 @@ pub fn bench(puzzle_day: PuzzleDay, update_readme: bool) -> anyhow::Result<()> {
     let year = puzzle_day.year();
     let day = day_number.to_string();
 
+    let solution = solution(&puzzle_day)?;
     let input = read_or_fetch_input(&puzzle_day)?;
     let expected = read_output(&day, year);
-    let solution = solution(puzzle_day);
 
     let part_one = measure(
         || solution.answer(PuzzlePart::PartOne, &input),

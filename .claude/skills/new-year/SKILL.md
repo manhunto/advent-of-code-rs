@@ -36,7 +36,7 @@ Argument: `$ARGUMENTS` — a four-digit year `YYYY`. Stop if `src/solutions/year
    - add `mod yearYYYY;` to the module list (sorted);
    - at the top of the `match puzzle_day.year() {` block in `solution()`, add:
      ```rust
-     Year::YearYYYY => panic!("Day not exist"),
+     Year::YearYYYY => return Err(not_scaffolded(puzzle_day)),
      ```
      (`/new-day` turns it into a `match i { … }` block with the first day; a single-arm
      `match` would fail clippy.)
