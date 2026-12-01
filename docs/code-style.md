@@ -42,6 +42,14 @@ impl Day07 {
   (`fn parse(input: &str)`, called as `Self::parse(input)`) — the signature then says "no state"
   (`clippy::unused_self`). Older days use `&self` everywhere; don't rewrite them just for this.
 - Stateful days use fields + `Default` (e.g. surface size, steps), with test values in tests.
+- **One shared `solve`** (or a `run` returning a tuple, like 2025/day07) when the parts share
+  setup. Parse once into the domain type and pass the part difference *after* parsing — no
+  duplicated setup blocks, no `parse_part_one` / `parse_part_two`.
+- **Domain objects carry behaviour; the day struct orchestrates.** The best days read like the
+  puzzle statement: `SafeDial::new().apply_rotations(..).stops_at_zero()` (2025/day01),
+  `rooms.filter(Room::is_real)` (2016/day04), named predicates combined in one place (2015/day05).
+- **Functions stay short:** past ~30 lines, or with a `match` inside a `match`, split into named
+  steps (`parse`, `step`, `is_done`, `make_turn`), so `solve` stays a list of steps.
 
 ## Types and parsing
 
@@ -50,6 +58,15 @@ impl Day07 {
   structure. Plain lists of numbers can stay `Vec<u64>`.
 - `unwrap()` is fine while parsing puzzle input.
 - Newtypes only when they clarify (`struct Pins(Vec<u8>)`), not by default.
+- **Name the numbers:** puzzle constants and grid characters are `const`s at the top of the file
+  (`const START: char = 'S';`, `const BUTTON_A_COST: u64 = 3;`) or fields with a `Default`, never
+  bare literals like `20151125` or `1_000_000` in the middle of the code.
+- **`type` aliases** give repeated tuples/collections a meaning (`type Workflows = HashMap<String, Workflow>;`,
+  `type Splits = u16;`).
+- No index arithmetic for splitting text (`parts[parts.len() - 2]`, `line[7..line.len()]`):
+  use `split_once`, `strip_prefix`, `split_last`, `collect_tuple`, or `let [a, b] = …`.
+- `_ => unreachable!()` is the accepted way to close a `match` on parsed puzzle text; don't add
+  `Result` for puzzle input. Avoid `.get(i).unwrap()` where indexing or iterating works.
 
 ## Expressions
 
@@ -57,17 +74,39 @@ impl Day07 {
 - Common `itertools` adaptors are welcome (`counts`, `collect_tuple`, `sorted_by_key`,
   `tuple_windows`, `array_combinations`); rare ones only if they read better than plain code.
 - `match` on an enum to show the per-variant difference explicitly.
-- Descriptive closure arguments (`|(number, count)|`, not `|(a, b)|`).
+- Names come from the domain — closure arguments and temporaries too (`|room|`,
+  `|(number, count)|`; not `|r|`, `|(a, b)|`, `tmp`, `s`). Prefer named struct fields to `.0`/`.1`
+  when a tuple carries meaning.
 
 ## Comments
 
 - **No comments** in solutions as a rule; names carry the intent.
 - A `///` doc comment only to explain a non-obvious algorithm (5 days do this).
+- Nothing debug-only in committed code: no `println!`/`dbg!`, commented-out code, `// todo`
+  notes or `#[expect(dead_code)]` print helpers.
 
 ## Tests
 
-- `const EXAMPLE: &str = r#"..."#;` and tests named `part_one_example_test` / `part_two_example_test`.
+- `mod tests { use super::*; … }` with `const EXAMPLE: &str = r#"..."#;` inside the file
+  (2023's `read_2023_example` files are legacy — don't copy).
+- Tests named `part_one_example_test` / `part_two_example_test`; extra tests named after the
+  behaviour they check (`room_is_real_test`) or numbered (`_1`, `_2`).
+- Expected value first: `assert_eq!("142", Day01.part_one(EXAMPLE));`.
 - Unsolved example tests carry `#[ignore = "unsolved"]`.
+
+## Utils (`src/utils`)
+
+- Make types pleasant to use: `FromStr`/`From`, operator overloading (`Point + Vector`),
+  extension traits on primitives (`Math` on `usize`) instead of loose helper functions.
+- Short domain verbs (`move_in`, `rotate_cw`, `opposite`), consistent across similar types
+  (the two grids should share method names); take slices, not `Vec`, as parameters.
+
+## Known cleanup candidates (solved days only, via `/rust-review`)
+
+- 2016 tests named `part_one_example` → `part_one_example_test`.
+- Debug leftovers: 2024/day15, 2025/day07, 2025/day01 test notes.
+- utils naming: `Grid` vs `LightGrid` method names, `get_for_point` vs `get_first_position`,
+  `_elements_in_surface`, `Direction::rotate` with `todo!` on diagonals, `adjacent_in_directions(Vec<_>)`.
 
 ## Infrastructure code (`src/aoc`, `src/commands`)
 
