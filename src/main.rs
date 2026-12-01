@@ -32,7 +32,7 @@ struct Cli {
     #[command(subcommand)]
     command: Option<Command>,
     #[clap(short, long)]
-    #[arg(value_parser = clap::builder::ValueParser::new(parse_day), help = "A number between 1 and 25")]
+    #[arg(value_parser = clap::builder::ValueParser::new(parse_day), help = "1-25 until 2024, 1-12 from 2025. Defaults to today's puzzle (AoC time, UTC-5)")]
     day: Option<u8>,
     #[clap(
         short,
