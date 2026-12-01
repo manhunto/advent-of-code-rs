@@ -5,6 +5,7 @@
 * `cargo run -- -d1 -y2024 input` - download and save input for given puzzle
 * `cargo run -- -d1 -y2024 output` - download and save your answers for given puzzle
 * `cargo run -- -y2024 output` - download and save your answers for puzzles in given year
+* `cargo run --release -- -d1 -y2024 bench --readme` - measure median run time of both parts and write stars and timings into this readme
 * `cargo run -- -d1 -y2024 example` - cache the puzzle page locally and print its example blocks and emphasized values (`--refresh` re-downloads, e.g. after part 1 is solved)
 * `cargo run -- --help` - more info in help
 
@@ -136,4 +137,3 @@
 # TODO
 
 - if result for given day was invalid, save it in cache and avoid sending again
-- add criterion for benchmarks
