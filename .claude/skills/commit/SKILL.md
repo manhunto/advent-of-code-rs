@@ -23,7 +23,11 @@ allowed-tools:
 
 # Commit
 
-Optional hint from the owner: `$ARGUMENTS`.
+Arguments: `$ARGUMENTS` — an optional `co-authored` flag, then an optional message hint.
+
+**Trailer decision — make it now:** if the arguments above contain the word `co-authored`,
+the commit message MUST end with a blank line and `Co-Authored-By: Claude <noreply@anthropic.com>`
+(use exactly this line, not a model-specific one). Otherwise add no trailer.
 
 ## 1. Understand the change
 
@@ -36,9 +40,8 @@ Never stage `.env`, inputs, outputs, cached puzzles or anything git-ignored.
   Types: `feat` (solution/part), `fix`, `perf`, `refactor`, `test`, `chore`.
 - General code or tooling: unscoped (`feat: …`, `refactor: …`, `chore: …`, `docs: …`).
 - Lowercase imperative summary, no trailing period. Body only if it adds information.
-- Attribution: only if the arguments contain `co-authored`, end the message with a blank line and
-  `Co-Authored-By: Claude <noreply@anthropic.com>`. Otherwise no trailer. (You cannot see who
-  wrote the code; the caller decides.)
+- Attribution: follow the trailer decision above (`git commit -m "<summary>" -m "Co-Authored-By: …"`).
+  You cannot see who wrote the code; the caller decides through the `co-authored` argument.
 - One commit; split only when the diff obviously mixes unrelated changes. Never push.
 
 ## 3. When a day part became solved
@@ -75,4 +78,5 @@ stars/timing cells by hand. If bench refuses (part 1 shows ❔), run
 
 ## 5. Finish
 
-Run `task checks`; it must pass before committing. Report the commit hash and message.
+Run `task checks`; it must pass before committing. Report the commit hash, the message, and
+whether the trailer was added (and which arguments you received).
