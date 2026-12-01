@@ -36,30 +36,35 @@ else stays under 🔴.
 
 Do not read `docs/map/` unless running `/hint`, `/optimize`, `/rust-review`, `/retro` or `/commit`.
 
-**Never run `solve` with `-a`** — it submits answers to adventofcode.com.
+**Never submit answers**: no `solve -a…`, no `task submit` (not even with `--yes`) — they post to adventofcode.com.
 
 ## When the owner says a solution is ready
 
 1. Run the part's example test: `cargo test yearYYYY::dayNN -- --ignored`.
 2. Run the real input: `cargo run --release -- -dN -yYYYY solve`; show answers and times.
 3. If something does not match, report only expected vs actual — never why or where (🔴).
-4. Submitting is the owner's job (`solve -a1` / `-a2`); never submit.
+4. Submitting is the owner's job (`task submit P=1` / `P=2`); never submit.
 5. After a correct submission: `cargo run -- -dN -yYYYY output`, then the `commit` skill
    (removes `#[ignore]`, writes readme stars/timings via `bench --readme`, updates the map).
 
 ## Commands
 
+Owner-facing shortcuts (`task --list`); `D`/`Y` default to today's AoC day/year in December:
+- `task solve | input | output | example | bench | test:day [D=3] [Y=2024]`
+  (`task example -- --refresh`, `task bench -- --readme`); `task submit P=1` is owner-only.
 - `task checks` — fmt, clippy (`--tests -D warnings`), build, test. Must pass before commits.
+- `task session` — save the AoC session cookie from the clipboard into `.env`.
+
+Underlying CLI (prefer it in skills, with explicit arguments):
 - `cargo run -- -dN -yYYYY solve | input | output | example [--refresh]`
 - `cargo run --release -- -dN -yYYYY bench [--readme]` — median timings, optionally into readme.
-- `task session` — save the AoC session cookie from the clipboard into `.env`.
 - Unsolved example tests are `#[ignore = "unsolved"]`; run them with `cargo test yearYYYY::dayNN -- --ignored`.
 
 ## Commits
 
 Conventional Commits. Day work: `type(N/YYYY): …` without a leading zero
 (`feat(14/2016): …`, `chore(1/2026): init day`). General/tooling: unscoped (`chore: …`).
-Never push.
+No `Co-Authored-By` or other AI attribution trailers. Never push unless asked.
 
 ## Skills
 

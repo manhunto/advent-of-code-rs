@@ -1,5 +1,7 @@
 # How to run
 
+Shortcuts (`task --list`): `task solve | input | output | example | bench | test:day [D=3] [Y=2024]` — in December `D`/`Y` default to today's puzzle; `task submit P=1` asks for confirmation before sending an answer.
+
 * `cargo run -- -d1 -y2024 solve` - solve puzzle for a given day and year
 * `cargo run -- -d1 -y2024 solve -a1` - solve puzzle for a given day and year and submit answer for part 1 to AoC server
 * `cargo run -- -d1 -y2024 input` - download and save input for given puzzle

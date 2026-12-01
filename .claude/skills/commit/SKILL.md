@@ -36,7 +36,7 @@ Never stage `.env`, inputs, outputs, cached puzzles or anything git-ignored.
   Types: `feat` (solution/part), `fix`, `perf`, `refactor`, `test`, `chore`.
 - General code or tooling: unscoped (`feat: …`, `refactor: …`, `chore: …`, `docs: …`).
 - Lowercase imperative summary, no trailing period. Body only if it adds information.
-- End with a blank line and `Co-Authored-By: Claude <noreply@anthropic.com>`.
+- No `Co-Authored-By` or other AI attribution trailers.
 - One commit; split only when the diff obviously mixes unrelated changes. Never push.
 
 ## 3. When a day part became solved

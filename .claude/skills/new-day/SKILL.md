@@ -75,8 +75,6 @@ never comment on how to solve the puzzle.
 11. Commit only the files above:
     ```
     chore(N/YYYY): init day
-
-    Co-Authored-By: Claude <noreply@anthropic.com>
     ```
     Never push.
 

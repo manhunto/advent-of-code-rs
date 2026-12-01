@@ -1,6 +1,45 @@
 version: '3.40'
 
+vars:
+  # Advent of Code defaults: in December today's day of the current year, otherwise day 1 of last year.
+  Y:
+    sh: '[ "$(date +%m)" = "12" ] && date +%Y || echo $(( $(date +%Y) - 1 ))'
+  D:
+    sh: '[ "$(date +%m)" = "12" ] && date +%-d || echo 1'
+  DAY_ARGS: '-d{{.D}} -y{{.Y}}'
+
 tasks:
+  solve:
+    desc: Solve day D of year Y (release build). E.g. task solve D=3 Y=2024
+    cmds:
+      - cargo run --release -- {{.DAY_ARGS}} solve
+  input:
+    desc: Download input for day D of year Y
+    cmds:
+      - cargo run -- {{.DAY_ARGS}} input
+  output:
+    desc: Download your answers for day D of year Y
+    cmds:
+      - cargo run -- {{.DAY_ARGS}} output {{.CLI_ARGS}}
+  example:
+    desc: Cache the puzzle page and print examples for day D of year Y (task example -- --refresh)
+    cmds:
+      - cargo run -- {{.DAY_ARGS}} example {{.CLI_ARGS}}
+  bench:
+    desc: Median timings for day D of year Y (task bench -- --readme writes them to readme)
+    cmds:
+      - cargo run --release -- {{.DAY_ARGS}} bench {{.CLI_ARGS}}
+  test:day:
+    desc: Run all tests of day D in year Y, including ignored (unsolved) ones
+    cmds:
+      - cargo test year{{.Y}}::day{{printf "%02d" (atoi .D)}} -- --include-ignored
+  submit:
+    desc: Submit the answer for part P (1 or 2) of day D in year Y — asks for confirmation
+    prompt: Submit part {{.P}} of day {{.D}}/{{.Y}} to adventofcode.com?
+    requires:
+      vars: [P]
+    cmds:
+      - cargo run --release -- {{.DAY_ARGS}} solve -a{{.P}}
   build:
     cmds:
       - cargo build

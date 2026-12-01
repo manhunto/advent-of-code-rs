@@ -64,8 +64,6 @@ Argument: `$ARGUMENTS` — a four-digit year `YYYY`. Stop if `src/solutions/year
 9. Commit:
    ```
    feat: handle YYYY year
-
-   Co-Authored-By: Claude <noreply@anthropic.com>
    ```
    Never push.
 
