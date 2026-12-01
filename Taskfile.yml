@@ -64,7 +64,7 @@ tasks:
       - cargo fmt --check
   clippy:
     cmds:
-      - cargo clippy --tests -- -D warnings
+      - cargo clippy --all-targets -- -D warnings
   clippy:pedantic:
     cmds:
       - cargo clippy -- -W clippy::pedantic
@@ -80,5 +80,4 @@ tasks:
     cmds:
       - task: fmt
       - task: clippy
-      - task: build
       - task: test

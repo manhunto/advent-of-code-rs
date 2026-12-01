@@ -10,48 +10,19 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  build:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1
         with:
           toolchain: stable
+          components: rustfmt, clippy
       - name: Cache setup
         uses: Swatinem/rust-cache@v2
-      - name: Run build
-        run: cargo build --verbose
-
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
-        with:
-          toolchain: stable
-      - name: Cache setup
-        uses: Swatinem/rust-cache@v2
-      - name: Run tests
-        run: cargo test --verbose
-
-  format:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
-        with:
-          toolchain: stable
-      - name: Run format check
+      - name: Format check
         run: cargo fmt --check
-
-  clippy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
-        with:
-          toolchain: stable
-      - name: Cache setup
-        uses: Swatinem/rust-cache@v2
-      - name: Run clippy
-        run: cargo clippy --tests -- -D warnings
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test

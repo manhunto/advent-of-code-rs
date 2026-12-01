@@ -59,7 +59,8 @@ Owner-facing shortcuts (`task --list`); `D`/`Y` default to today's AoC day/year 
 - `task solve | input | output | example | bench | test:day | watch [D=3] [Y=2024]`
   (`task example -- --refresh`, `task bench -- --readme`); `task submit P=1` is owner-only.
   `task watch` runs the day's tests (ignored too) on every save via `bacon` (`bacon.toml`).
-- `task checks` — fmt, clippy (`--tests -D warnings`), build, test. Must pass before commits.
+- `task checks` — fmt, clippy (`--all-targets -D warnings`, covers the build), test. Must pass before
+  commits. CI runs the same steps in one job.
 - `task session` — save the AoC session cookie from the clipboard into `.env`.
 
 Underlying CLI (prefer it in skills, with explicit arguments):
