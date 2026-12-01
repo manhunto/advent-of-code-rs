@@ -31,7 +31,7 @@ impl Solution for Day01 {
 }
 
 impl Day01 {
-    fn parse<'a>(&self, input: &'a str) -> impl Iterator<Item = (Rotation, isize)> + 'a {
+    fn parse<'a>(&self, input: &'a str) -> impl Iterator<Item = (Rotation, isize)> + 'a + use<'a> {
         input.trim().split(',').map(|chunk| {
             let chunk = chunk.trim();
 

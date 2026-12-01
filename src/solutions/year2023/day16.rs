@@ -3,9 +3,9 @@ use crate::utils::direction::Direction;
 use crate::utils::grid::Grid;
 use crate::utils::point::Point;
 use crate::utils::vector::Vector;
+use Direction::{East, North, South, West};
 use itertools::Itertools;
 use std::collections::VecDeque;
-use Direction::{East, North, South, West};
 
 pub struct Day16;
 
@@ -108,9 +108,9 @@ impl From<char> for Tile {
 
 #[cfg(test)]
 mod tests {
+    use crate::solutions::Solution;
     use crate::solutions::year2023::day16::Day16;
     use crate::solutions::year2023::read_2023_example;
-    use crate::solutions::Solution;
 
     #[test]
     fn part_one_example_test() {

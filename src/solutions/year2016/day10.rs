@@ -68,14 +68,27 @@ impl Day10 {
                     factory.handover(bot_id, value);
                 }
                 // bot 2 gives low to bot 1 and high to bot 0
-                ["bot", bot, "gives", "low", "to", low_type, low_value, "and", "high", "to", high_type, high_value] => {
+                [
+                    "bot",
+                    bot,
+                    "gives",
+                    "low",
+                    "to",
+                    low_type,
+                    low_value,
+                    "and",
+                    "high",
+                    "to",
+                    high_type,
+                    high_value,
+                ] => {
                     let bot_id = bot.parse().unwrap();
                     let lower = Handover::from((*low_type, *low_value));
                     let higher = Handover::from((*high_type, *high_value));
 
                     bot_decisions.insert(bot_id, Decision::new(lower, higher));
                 }
-                _ => unreachable!()
+                _ => unreachable!(),
             }
         });
 

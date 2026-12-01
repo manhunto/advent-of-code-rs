@@ -2,7 +2,7 @@ use crate::solutions::Solution;
 use crate::utils::grid::Grid;
 use crate::utils::point::Point;
 use crate::utils::surface_range::SurfaceRange;
-use itertools::{concat, Itertools};
+use itertools::{Itertools, concat};
 
 pub struct Day08;
 
@@ -74,10 +74,10 @@ impl Day08 {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day08::Day08;
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day08::Day08;
     use crate::utils::grid::Grid;
-    use itertools::{concat, Itertools};
+    use itertools::{Itertools, concat};
 
     const EXAMPLE: &str = r#"............
 ........0...

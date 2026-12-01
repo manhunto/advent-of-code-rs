@@ -65,7 +65,7 @@ impl Solution for Day10 {
 }
 
 impl Day10 {
-    fn parse_first_part<'a>(&self, input: &'a str) -> impl Iterator<Item = Machine> + 'a {
+    fn parse_first_part<'a>(&self, input: &'a str) -> impl Iterator<Item = Machine> + 'a + use<'a> {
         input.lines().map(|line| {
             let mut vec: VecDeque<&str> = line.split_whitespace().collect();
 
@@ -100,7 +100,10 @@ impl Day10 {
         })
     }
 
-    fn parse_second_part<'a>(&self, input: &'a str) -> impl Iterator<Item = MachineP2> + 'a {
+    fn parse_second_part<'a>(
+        &self,
+        input: &'a str,
+    ) -> impl Iterator<Item = MachineP2> + 'a + use<'a> {
         input.lines().map(|line| {
             let mut vec: VecDeque<&str> = line.split_whitespace().collect();
 

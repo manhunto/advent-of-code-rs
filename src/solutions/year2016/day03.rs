@@ -23,7 +23,7 @@ impl Day03 {
         input.lines().map(|line| self.parse_line(line))
     }
 
-    fn parse_vertically(&self, input: &str) -> impl Iterator<Item = [u16; 3]> + '_ {
+    fn parse_vertically(&self, input: &str) -> impl Iterator<Item = [u16; 3]> + '_ + use<'_> {
         let mut all_triangles = Vec::new();
         let mut cols = [const { Vec::new() }; 3];
 

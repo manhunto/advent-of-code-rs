@@ -1,5 +1,5 @@
-use crate::solutions::year2023::day20::ModuleType::{Broadcaster, Conjunction, FlipFlop};
 use crate::solutions::Solution;
+use crate::solutions::year2023::day20::ModuleType::{Broadcaster, Conjunction, FlipFlop};
 use crate::utils::math::MathSlice;
 use itertools::Itertools;
 use std::collections::{HashMap, HashSet, VecDeque};
@@ -278,9 +278,9 @@ enum Pulse {
 
 #[cfg(test)]
 mod tests {
+    use crate::solutions::Solution;
     use crate::solutions::year2023::day20::Day20;
     use crate::solutions::year2023::read_2023_example;
-    use crate::solutions::Solution;
 
     #[test]
     fn part_one_example_test() {

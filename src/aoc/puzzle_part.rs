@@ -1,6 +1,6 @@
 use aoc_client::AocError;
-use clap::builder::PossibleValue;
 use clap::ValueEnum;
+use clap::builder::PossibleValue;
 use std::fmt::{Display, Formatter};
 
 #[derive(Clone, Debug)]

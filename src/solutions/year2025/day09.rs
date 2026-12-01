@@ -39,15 +39,15 @@ impl Solution for Day09 {
 }
 
 impl Day09 {
-    fn parse<'a>(&self, input: &'a str) -> impl Iterator<Item = Point> + Clone + 'a {
+    fn parse<'a>(&self, input: &'a str) -> impl Iterator<Item = Point> + Clone + 'a + use<'a> {
         input.lines().map(|line| line.parse().unwrap())
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2025::day09::Day09;
     use crate::solutions::Solution;
+    use crate::solutions::year2025::day09::Day09;
 
     const EXAMPLE: &str = r#"7,1
 11,1

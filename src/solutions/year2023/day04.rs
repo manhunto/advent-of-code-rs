@@ -93,9 +93,9 @@ impl Card {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2023::day04::{parse_line, Card, Day04};
-    use crate::solutions::year2023::read_2023_example;
     use crate::solutions::Solution;
+    use crate::solutions::year2023::day04::{Card, Day04, parse_line};
+    use crate::solutions::year2023::read_2023_example;
 
     #[test]
     fn part_one_example_test() {

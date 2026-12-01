@@ -70,11 +70,7 @@ impl Day16 {
     fn cost_closure() -> Box<dyn Fn(Vector, Vector) -> usize> {
         Box::new(
             move |current: Vector, next: Vector| {
-                if current.forward() == next {
-                    1
-                } else {
-                    1001
-                }
+                if current.forward() == next { 1 } else { 1001 }
             },
         )
     }
@@ -86,8 +82,8 @@ impl Day16 {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day16::Day16;
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day16::Day16;
 
     const FIRST_EXAMPLE: &str = r#"###############
 #.......#....E#

@@ -105,9 +105,9 @@ impl PartialEq<Self> for Lens {
 
 #[cfg(test)]
 mod tests {
+    use crate::solutions::Solution;
     use crate::solutions::year2023::day15::Day15;
     use crate::solutions::year2023::read_2023_example;
-    use crate::solutions::Solution;
 
     #[test]
     fn part_one_example_test() {

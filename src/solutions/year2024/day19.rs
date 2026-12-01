@@ -76,8 +76,8 @@ impl Day19 {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day19::{Day19, Memo};
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day19::{Day19, Memo};
 
     const PATTERNS: [&str; 8] = ["r", "wr", "b", "g", "bwu", "rb", "gb", "br"];
     const EXAMPLE: &str = r#"r, wr, b, g, bwu, rb, gb, br

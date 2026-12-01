@@ -230,8 +230,8 @@ impl Movable {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day15::Day15;
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day15::Day15;
 
     const SMALL_EXAMPLE: &str = r#"########
 #..O.O.#

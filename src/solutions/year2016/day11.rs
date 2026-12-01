@@ -1,5 +1,5 @@
-use crate::solutions::year2016::day11::Item::{Generator, Microchip};
 use crate::solutions::Solution;
+use crate::solutions::year2016::day11::Item::{Generator, Microchip};
 use itertools::Itertools;
 use regex::Regex;
 use std::collections::{HashMap, HashSet, VecDeque};

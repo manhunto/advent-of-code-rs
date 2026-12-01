@@ -174,49 +174,71 @@ mod tests {
 
     #[test]
     fn password_contains_increasing_letters() {
-        assert!(Password::<3>::from_str("xyz")
-            .unwrap()
-            .contains_increasing_letters(3));
+        assert!(
+            Password::<3>::from_str("xyz")
+                .unwrap()
+                .contains_increasing_letters(3)
+        );
 
-        assert!(Password::<4>::from_str("axyz")
-            .unwrap()
-            .contains_increasing_letters(3));
+        assert!(
+            Password::<4>::from_str("axyz")
+                .unwrap()
+                .contains_increasing_letters(3)
+        );
 
-        assert!(!Password::<3>::from_str("abd")
-            .unwrap()
-            .contains_increasing_letters(3));
+        assert!(
+            !Password::<3>::from_str("abd")
+                .unwrap()
+                .contains_increasing_letters(3)
+        );
     }
 
     #[test]
     fn password_not_contains_ambiguous_letters() {
-        assert!(Password::<2>::from_str("zz")
-            .unwrap()
-            .not_contains_ambiguous_letters());
-        assert!(!Password::<2>::from_str("zi")
-            .unwrap()
-            .not_contains_ambiguous_letters());
-        assert!(!Password::<2>::from_str("oa")
-            .unwrap()
-            .not_contains_ambiguous_letters());
-        assert!(!Password::<2>::from_str("ul")
-            .unwrap()
-            .not_contains_ambiguous_letters());
+        assert!(
+            Password::<2>::from_str("zz")
+                .unwrap()
+                .not_contains_ambiguous_letters()
+        );
+        assert!(
+            !Password::<2>::from_str("zi")
+                .unwrap()
+                .not_contains_ambiguous_letters()
+        );
+        assert!(
+            !Password::<2>::from_str("oa")
+                .unwrap()
+                .not_contains_ambiguous_letters()
+        );
+        assert!(
+            !Password::<2>::from_str("ul")
+                .unwrap()
+                .not_contains_ambiguous_letters()
+        );
     }
 
     #[test]
     fn password_contains_nonoverlapping_two_pairs() {
-        assert!(Password::<4>::from_str("aabb")
-            .unwrap()
-            .contains_nonoverlapping_two_pairs());
-        assert!(!Password::<3>::from_str("aaa")
-            .unwrap()
-            .contains_nonoverlapping_two_pairs());
-        assert!(Password::<4>::from_str("aaaa")
-            .unwrap()
-            .contains_nonoverlapping_two_pairs());
-        assert!(!Password::<5>::from_str("baaab")
-            .unwrap()
-            .contains_nonoverlapping_two_pairs());
+        assert!(
+            Password::<4>::from_str("aabb")
+                .unwrap()
+                .contains_nonoverlapping_two_pairs()
+        );
+        assert!(
+            !Password::<3>::from_str("aaa")
+                .unwrap()
+                .contains_nonoverlapping_two_pairs()
+        );
+        assert!(
+            Password::<4>::from_str("aaaa")
+                .unwrap()
+                .contains_nonoverlapping_two_pairs()
+        );
+        assert!(
+            !Password::<5>::from_str("baaab")
+                .unwrap()
+                .contains_nonoverlapping_two_pairs()
+        );
     }
 
     #[test]

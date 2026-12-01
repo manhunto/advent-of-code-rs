@@ -39,7 +39,7 @@ impl Day02 {
             .collect()
     }
 
-    fn find_invalid_ids_part_one(&self, range: &Range) -> impl Iterator<Item = isize> {
+    fn find_invalid_ids_part_one(&self, range: &Range) -> impl Iterator<Item = isize> + use<> {
         range.iter().filter(|id| {
             let string = id.to_string();
             let len = string.len();
@@ -51,7 +51,7 @@ impl Day02 {
             string[..half] == string[half..]
         })
     }
-    fn find_invalid_ids_part_two(&self, range: &Range) -> impl Iterator<Item = isize> {
+    fn find_invalid_ids_part_two(&self, range: &Range) -> impl Iterator<Item = isize> + use<> {
         range.iter().filter(|id| {
             let string = id.to_string();
             let len = string.len();
@@ -74,8 +74,8 @@ impl Day02 {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2025::day02::Day02;
     use crate::solutions::Solution;
+    use crate::solutions::year2025::day02::Day02;
     use crate::utils::range::Range;
 
     const EXAMPLE: &str = r#"11-22,95-115,998-1012,1188511880-1188511890,222220-222224,

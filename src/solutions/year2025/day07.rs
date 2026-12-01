@@ -179,8 +179,8 @@ impl PrintableOnGrid for Beam {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2025::day07::{Beam, Day07};
     use crate::solutions::Solution;
+    use crate::solutions::year2025::day07::{Beam, Day07};
     use crate::utils::point::Point;
 
     const EXAMPLE: &str = r#".......S.......

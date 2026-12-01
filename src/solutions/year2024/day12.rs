@@ -25,8 +25,8 @@ impl Solution for Day12 {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day12::Day12;
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day12::Day12;
 
     const EXAMPLE_1: &str = r#"AAAA
 BBCD

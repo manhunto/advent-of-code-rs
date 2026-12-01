@@ -233,8 +233,8 @@ impl BlockDiskMap {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day09::{Block, BlockDiskMap, Day09, DiskMap};
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day09::{Block, BlockDiskMap, Day09, DiskMap};
     use std::str::FromStr;
 
     const EXAMPLE: &str = "2333133121414131402";

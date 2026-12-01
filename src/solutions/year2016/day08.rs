@@ -1,5 +1,5 @@
-use crate::solutions::year2016::day08::Instruction::{Rect, RotateColumn, RotateRow};
 use crate::solutions::Solution;
+use crate::solutions::year2016::day08::Instruction::{Rect, RotateColumn, RotateRow};
 use crate::utils::grid::Grid;
 use crate::utils::point::Point;
 use crate::utils::surface_range::SurfaceRange;
@@ -26,7 +26,7 @@ impl Solution for Day08 {
 }
 
 impl Day08 {
-    fn parse<'a>(&self, input: &'a str) -> impl Iterator<Item = Instruction> + 'a {
+    fn parse<'a>(&self, input: &'a str) -> impl Iterator<Item = Instruction> + 'a + use<'a> {
         input.lines().map(|map| map.parse().unwrap())
     }
 

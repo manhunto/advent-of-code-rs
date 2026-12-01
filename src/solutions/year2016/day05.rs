@@ -19,10 +19,11 @@ impl Solution for Day05 {
             .fold_while([None; 8], |mut acc, str| {
                 let position = &str[5..6];
 
-                if let Ok(pos) = position.parse::<usize>() {
-                    if pos < acc.len() && acc[pos].is_none() {
-                        acc[pos] = Some(str.chars().nth(6).unwrap());
-                    }
+                if let Ok(pos) = position.parse::<usize>()
+                    && pos < acc.len()
+                    && acc[pos].is_none()
+                {
+                    acc[pos] = Some(str.chars().nth(6).unwrap());
                 }
 
                 if acc.iter().any(|x| x.is_none()) {

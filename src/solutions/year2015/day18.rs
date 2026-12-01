@@ -42,10 +42,10 @@ impl Day18 {
         stuck_corners: Option<&[(usize, usize)]>,
     ) -> LightGrid<u8> {
         grid.map(|x, y, &c| {
-            if let Some(corners) = stuck_corners {
-                if corners.iter().any(|&(cx, cy)| cx == x && cy == y) {
-                    return ON;
-                }
+            if let Some(corners) = stuck_corners
+                && corners.iter().any(|&(cx, cy)| cx == x && cy == y)
+            {
+                return ON;
             }
 
             let adjacent_on = self.count_adjacent_lights(grid, x, y);

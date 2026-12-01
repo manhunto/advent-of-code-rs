@@ -1,5 +1,5 @@
-use crate::solutions::year2024::day25::LockAndKey::{Key, Lock};
 use crate::solutions::Solution;
+use crate::solutions::year2024::day25::LockAndKey::{Key, Lock};
 use crate::utils::grid::Grid;
 use std::str::FromStr;
 
@@ -98,8 +98,8 @@ impl FromStr for LockAndKey {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day25::Day25;
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day25::Day25;
 
     const EXAMPLE: &str = r#"#####
 .####

@@ -77,11 +77,13 @@ impl Graph {
     }
 
     fn add_directional(&mut self, from: &str, to: &str) {
-        debug_assert!(!self
-            .connections
-            .entry(from.to_string())
-            .or_default()
-            .contains(&to.to_string()));
+        debug_assert!(
+            !self
+                .connections
+                .entry(from.to_string())
+                .or_default()
+                .contains(&to.to_string())
+        );
         self.connections
             .entry(from.to_string())
             .or_default()
@@ -116,9 +118,9 @@ impl Graph {
 
 #[cfg(test)]
 mod tests {
+    use crate::solutions::Solution;
     use crate::solutions::year2023::day25::Day25;
     use crate::solutions::year2023::read_2023_example;
-    use crate::solutions::Solution;
 
     #[ignore]
     #[test]

@@ -134,8 +134,8 @@ impl FromStr for Machine {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day13::Day13;
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day13::Day13;
 
     const EXAMPLE: &str = r#"Button A: X+94, Y+34
 Button B: X+22, Y+67

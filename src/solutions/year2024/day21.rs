@@ -1,5 +1,5 @@
-use crate::solutions::year2024::day21::Key::{Activate, Dir};
 use crate::solutions::Solution;
+use crate::solutions::year2024::day21::Key::{Activate, Dir};
 use crate::utils::direction::Direction;
 use crate::utils::graphs::dijkstra::Dijkstra;
 use crate::utils::grid::Grid;
@@ -198,8 +198,8 @@ impl Pad {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day21::{Day21, Memo, Pad};
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day21::{Day21, Memo, Pad};
 
     const EXAMPLE: &str = r#"029A
 980A

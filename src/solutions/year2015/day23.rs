@@ -1,8 +1,8 @@
+use crate::solutions::Solution;
 use crate::solutions::year2015::day23::Instruction::{
     Half, Increment, Jump, JumpIfEven, JumpIfOne, Triple,
 };
 use crate::solutions::year2015::day23::Registry::{A, B};
-use crate::solutions::Solution;
 use std::str::FromStr;
 
 pub struct Day23;

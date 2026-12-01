@@ -53,7 +53,7 @@ impl Day08 {
         input.lines().map(|line| line.parse().unwrap()).collect()
     }
 
-    fn closest(&self, boxes: &[Point3D]) -> impl Iterator<Item = Pair> {
+    fn closest(&self, boxes: &[Point3D]) -> impl Iterator<Item = Pair> + use<> {
         let mut calculated: Vec<(f64, Pair)> = Vec::new();
         for i in 0..boxes.len() {
             for j in i + 1..boxes.len() {
@@ -123,8 +123,8 @@ impl Default for Day08 {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2025::day08::Day08;
     use crate::solutions::Solution;
+    use crate::solutions::year2025::day08::Day08;
 
     const EXAMPLE: &str = r#"162,817,812
 57,618,57

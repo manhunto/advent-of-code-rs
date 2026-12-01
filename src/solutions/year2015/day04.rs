@@ -1,6 +1,6 @@
 use crate::solutions::Solution;
 use crate::utils::crypto::md5::DigestExt;
-use md5::{compute, Digest};
+use md5::{Digest, compute};
 
 pub struct Day04;
 

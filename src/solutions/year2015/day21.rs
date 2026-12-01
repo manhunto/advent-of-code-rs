@@ -1,5 +1,5 @@
 use crate::solutions::Solution;
-use itertools::{iproduct, Itertools};
+use itertools::{Itertools, iproduct};
 use std::str::FromStr;
 
 const SHOP_DATA: &str = r#"Weapons:    Cost  Damage  Armor
@@ -62,7 +62,7 @@ impl Solution for Day21 {
 }
 
 impl Day21 {
-    fn all_player_loadouts(&self) -> impl Iterator<Item = Loadout> {
+    fn all_player_loadouts(&self) -> impl Iterator<Item = Loadout> + use<> {
         let (weapons, armors, rings) = self.parse_shop();
 
         iproduct!(weapons, armors, rings.into_iter().array_combinations())

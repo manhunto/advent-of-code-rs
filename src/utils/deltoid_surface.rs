@@ -62,10 +62,12 @@ mod tests {
 
         let surface = DeltoidSurface::new(middle, distance);
 
-        assert!(surface
-            .points()
-            .iter()
-            .all(|p| p.manhattan_distance(&middle) <= distance as isize));
+        assert!(
+            surface
+                .points()
+                .iter()
+                .all(|p| p.manhattan_distance(&middle) <= distance as isize)
+        );
     }
 
     #[test]

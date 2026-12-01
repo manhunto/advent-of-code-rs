@@ -169,8 +169,8 @@ impl Display for Rotation {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2025::day01::{Day01, Rotation, SafeDial};
     use crate::solutions::Solution;
+    use crate::solutions::year2025::day01::{Day01, Rotation, SafeDial};
 
     const EXAMPLE: &str = r#"L68
 L30

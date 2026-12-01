@@ -23,7 +23,7 @@ impl Solution for Day04 {
 }
 
 impl Day04 {
-    fn parse<'a>(&self, input: &'a str) -> impl Iterator<Item = Room<'a>> {
+    fn parse<'a>(&self, input: &'a str) -> impl Iterator<Item = Room<'a>> + use<'a> {
         input.lines().map(Room::from)
     }
 }

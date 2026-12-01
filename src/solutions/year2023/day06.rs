@@ -108,11 +108,11 @@ impl RaceInfo {
 
 #[cfg(test)]
 mod tests {
+    use crate::solutions::Solution;
     use crate::solutions::year2023::day06::{
-        parse_input_part_one, parse_input_part_two, Day06, RaceInfo,
+        Day06, RaceInfo, parse_input_part_one, parse_input_part_two,
     };
     use crate::solutions::year2023::read_2023_example;
-    use crate::solutions::Solution;
 
     #[test]
     fn part_one_example_test() {

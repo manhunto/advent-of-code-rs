@@ -119,11 +119,11 @@ fn recognize_number_in_words(words: &str) -> Option<u32> {
 
 #[cfg(test)]
 mod tests {
+    use crate::solutions::Solution;
     use crate::solutions::year2023::day01::{
-        calculate_line, calculate_line_with_numbers_in_words, Day01,
+        Day01, calculate_line, calculate_line_with_numbers_in_words,
     };
     use crate::solutions::year2023::read_2023_example;
-    use crate::solutions::Solution;
 
     #[test]
     fn part_one_example_test() {

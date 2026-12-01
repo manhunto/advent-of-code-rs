@@ -120,8 +120,8 @@ impl FromStr for Operation {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2025::day06::Day06;
     use crate::solutions::Solution;
+    use crate::solutions::year2025::day06::Day06;
 
     const EXAMPLE: &str = r#"123 328  51 64
  45 64  387 23

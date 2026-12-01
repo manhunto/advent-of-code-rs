@@ -37,26 +37,24 @@ impl Solution for Day13 {
                         let new_grid = Self::toggle_type(grid, x, y);
                         if let Some(row) =
                             Self::find_mirror_with_skip(new_grid.rows(), default_grid_row)
-                        {
-                            if Self::is_position_in_reflection(
+                            && Self::is_position_in_reflection(
                                 row,
                                 rows_range.end() as usize,
                                 y as usize,
-                            ) {
-                                return row * 100;
-                            }
+                            )
+                        {
+                            return row * 100;
                         }
 
                         if let Some(column) =
                             Self::find_mirror_with_skip(new_grid.columns(), default_grid_col)
-                        {
-                            if Self::is_position_in_reflection(
+                            && Self::is_position_in_reflection(
                                 column,
                                 columns_range.end() as usize,
                                 x as usize,
-                            ) {
-                                return column;
-                            }
+                            )
+                        {
+                            return column;
                         }
                     }
                 }
@@ -171,9 +169,9 @@ impl Display for Type {
 
 #[cfg(test)]
 mod tests {
+    use crate::solutions::Solution;
     use crate::solutions::year2023::day13::{Day13, Type};
     use crate::solutions::year2023::read_2023_example;
-    use crate::solutions::Solution;
     use crate::utils::grid::Grid;
 
     #[test]

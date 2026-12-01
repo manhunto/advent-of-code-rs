@@ -119,7 +119,7 @@ where
                 let cells_in_row = self
                     .cells
                     .iter()
-                    .filter(|(&point, _)| point.y == y)
+                    .filter(|&(&point, _)| point.y == y)
                     .collect();
 
                 (y, cells_in_row)
@@ -134,7 +134,7 @@ where
                 let cells_in_column = self
                     .cells
                     .iter()
-                    .filter(|(&point, _)| point.x == x)
+                    .filter(|&(&point, _)| point.x == x)
                     .collect();
 
                 (x, cells_in_column)

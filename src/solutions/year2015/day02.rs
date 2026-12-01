@@ -32,7 +32,7 @@ impl Solution for Day02 {
 }
 
 impl Day02 {
-    fn parse<'a>(&self, input: &'a str) -> impl Iterator<Item = RectangularCuboid> + 'a {
+    fn parse<'a>(&self, input: &'a str) -> impl Iterator<Item = RectangularCuboid> + 'a + use<'a> {
         input.lines().map(|line| line.parse().unwrap())
     }
 }

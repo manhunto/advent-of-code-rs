@@ -1,5 +1,5 @@
-use clap::builder::PossibleValue;
 use clap::ValueEnum;
+use clap::builder::PossibleValue;
 use std::cmp::Ordering;
 use std::fmt::{Display, Formatter};
 

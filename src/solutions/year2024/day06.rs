@@ -93,8 +93,8 @@ impl Day06 {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day06::{Day06, OBSTRUCTION, STARTING_POSITION};
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day06::{Day06, OBSTRUCTION, STARTING_POSITION};
     use crate::utils::direction::Direction::{North, South};
     use crate::utils::grid::Grid;
     use crate::utils::point::Point;

@@ -2,8 +2,8 @@ use crate::solutions::Solution;
 use crate::utils::chain_pattern_finder::Chain;
 use crate::utils::math::MathSlice;
 use regex::Regex;
-use std::collections::hash_map::Entry::Vacant;
 use std::collections::HashMap;
+use std::collections::hash_map::Entry::Vacant;
 use std::iter::Cycle;
 use std::str::Chars;
 
@@ -110,9 +110,9 @@ impl Day08 {
 
 #[cfg(test)]
 mod tests {
+    use crate::solutions::Solution;
     use crate::solutions::year2023::day08::Day08;
     use crate::solutions::year2023::read_2023_example;
-    use crate::solutions::Solution;
     use std::collections::HashMap;
 
     #[test]

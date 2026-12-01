@@ -110,7 +110,7 @@ impl Day24 {
         let mut sorted: Vec<(&String, &u64)> = resolved.iter().collect();
         sorted.sort_by(|a, b| b.0.cmp(a.0));
 
-        sorted.iter().fold(0u64, |acc, (_, &v)| (acc << 1) | v)
+        sorted.iter().fold(0u64, |acc, &(_, &v)| (acc << 1) | v)
     }
 }
 
@@ -181,8 +181,8 @@ impl Switch {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day24::Day24;
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day24::Day24;
 
     const SIMPLE_EXAMPLE: &str = r#"x00: 1
 x01: 1

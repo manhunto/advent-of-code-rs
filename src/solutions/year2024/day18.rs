@@ -110,8 +110,8 @@ impl Day18 {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day18::Day18;
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day18::Day18;
 
     const EXAMPLE_GRID_SIZE: usize = 6;
     const EXAMPLE_MEMORY_SIZE: usize = 12;

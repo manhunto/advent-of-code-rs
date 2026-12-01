@@ -47,8 +47,8 @@ impl Solution for Day03 {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day03::Day03;
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day03::Day03;
 
     const EXAMPLE: &str =
         r#"xmul(2,4)%&mul[3,7]!@^do_not_mul(5,5)+mul(32,64]then(mul(11,8)mul(8,5))"#;

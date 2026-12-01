@@ -76,8 +76,8 @@ impl Day05 {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2025::day05::Day05;
     use crate::solutions::Solution;
+    use crate::solutions::year2025::day05::Day05;
     use crate::utils::range::Range;
     use std::ops::RangeInclusive;
 

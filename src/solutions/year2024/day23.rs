@@ -39,8 +39,8 @@ impl Day23 {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day23::Day23;
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day23::Day23;
 
     const EXAMPLE: &str = r#"kh-tc
 qp-kh

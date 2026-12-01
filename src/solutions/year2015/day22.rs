@@ -185,11 +185,7 @@ impl EffectDuration {
     fn drain(&self) -> Option<EffectDuration> {
         let left = self.left.saturating_sub(1);
 
-        if left == 0 {
-            None
-        } else {
-            Some(Self { left })
-        }
+        if left == 0 { None } else { Some(Self { left }) }
     }
 }
 

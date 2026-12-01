@@ -100,8 +100,8 @@ impl Default for Day14 {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day14::Day14;
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day14::Day14;
     use crate::utils::moving_point::MovingPoint;
     use crate::utils::point::Point;
     use crate::utils::surface_range::SurfaceRange;

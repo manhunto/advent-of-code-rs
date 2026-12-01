@@ -1,11 +1,11 @@
+use crate::solutions::Solution;
 use crate::solutions::year2023::day19::Action::MoveToWorkflow;
 use crate::solutions::year2023::day19::Rule::{Actionable, Conditional};
-use crate::solutions::Solution;
 use crate::utils::range::Range;
+use Action::{Accepted, Rejected};
 use itertools::Itertools;
 use std::collections::HashMap;
 use std::slice::Iter;
-use Action::{Accepted, Rejected};
 
 type Workflows = HashMap<String, Workflow>;
 
@@ -361,12 +361,12 @@ impl From<&str> for Action {
 
 #[cfg(test)]
 mod tests {
+    use crate::solutions::Solution;
     use crate::solutions::year2023::day19::{Day19, Workflow, Workflows};
     use crate::solutions::year2023::read_2023_example;
-    use crate::solutions::Solution;
 
     macro_rules! assert_combinations {
-        ($result: expr, $workflows: expr) => {
+        ($result: expr_2021, $workflows: expr_2021) => {
             let workflows = create_workflows($workflows);
 
             assert_eq!($result, Day19::combinations(&workflows, 5))

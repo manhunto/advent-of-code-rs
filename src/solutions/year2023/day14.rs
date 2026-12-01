@@ -6,8 +6,8 @@ use crate::utils::point::Point;
 use crate::utils::range::Range;
 use crate::utils::surface_range::SurfaceRange;
 use itertools::Itertools;
-use std::collections::hash_map::DefaultHasher;
 use std::collections::HashMap;
+use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 
 pub struct Day14;
@@ -244,9 +244,9 @@ impl From<Vec<Point>> for Rocks {
 
 #[cfg(test)]
 mod tests {
+    use crate::solutions::Solution;
     use crate::solutions::year2023::day14::{Day14, Rocks};
     use crate::solutions::year2023::read_2023_example;
-    use crate::solutions::Solution;
     use crate::utils::grid::Grid;
 
     #[test]

@@ -128,11 +128,11 @@ impl Range {
         result
     }
 
-    pub fn iter(&self) -> impl Iterator<Item = isize> {
+    pub fn iter(&self) -> impl Iterator<Item = isize> + use<> {
         self.start..=self.end
     }
 
-    pub fn rev_iter(&self) -> impl Iterator<Item = isize> {
+    pub fn rev_iter(&self) -> impl Iterator<Item = isize> + use<> {
         self.iter().collect::<Vec<isize>>().into_iter().rev()
     }
 

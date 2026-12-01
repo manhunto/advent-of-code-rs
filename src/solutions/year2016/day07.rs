@@ -57,7 +57,7 @@ impl<'a> Ip<'a> {
         })
     }
 
-    fn aba(part: &str) -> impl Iterator<Item = [u8; 3]> + '_ {
+    fn aba(part: &str) -> impl Iterator<Item = [u8; 3]> + '_ + use<'_> {
         part.as_bytes().windows(3).filter_map(|w| {
             if w[0] == w[2] && w[0] != w[1] {
                 Some([w[0], w[1], w[2]])

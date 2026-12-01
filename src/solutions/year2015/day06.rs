@@ -1,5 +1,5 @@
-use crate::solutions::year2015::day06::InstructionType::{Toggle, TurnOff, TurnOn};
 use crate::solutions::Solution;
+use crate::solutions::year2015::day06::InstructionType::{Toggle, TurnOff, TurnOn};
 use crate::utils::point::Point;
 use crate::utils::surface_range::SurfaceRange;
 use std::collections::HashMap;

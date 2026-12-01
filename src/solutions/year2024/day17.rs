@@ -1,5 +1,5 @@
-use crate::solutions::year2024::day17::InstructionType::{Adv, Bdv, Bst, Bxc, Bxl, Cdv, Jnz, Out};
 use crate::solutions::Solution;
+use crate::solutions::year2024::day17::InstructionType::{Adv, Bdv, Bst, Bxc, Bxl, Cdv, Jnz, Out};
 use itertools::Itertools;
 use std::str::FromStr;
 
@@ -263,8 +263,8 @@ impl RegisterBuilder {
 
 #[cfg(test)]
 mod tests {
-    use crate::solutions::year2024::day17::{Day17, Program, RegisterBuilder};
     use crate::solutions::Solution;
+    use crate::solutions::year2024::day17::{Day17, Program, RegisterBuilder};
 
     const EXAMPLE: &str = r#"Register A: 729
 Register B: 0

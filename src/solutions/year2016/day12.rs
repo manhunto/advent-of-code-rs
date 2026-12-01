@@ -1,7 +1,7 @@
 use crate::solutions::Solution;
+use Instruction::{Copy, Decrement, Increment, JumpNoZero};
 use std::ops::{Index, IndexMut};
 use std::str::FromStr;
-use Instruction::{Copy, Decrement, Increment, JumpNoZero};
 
 pub struct Day12;
 
