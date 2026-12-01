@@ -68,6 +68,8 @@ Owner-facing shortcuts (`task --list`); `D`/`Y` default to today's AoC day/year 
   `task watch` runs the day's tests (ignored too) on every save via `bacon` (`bacon.toml`).
 - `task checks` — fmt, clippy (`--all-targets -D warnings`, covers the build), test. Must pass before
   commits. CI runs the same checks as three parallel jobs (format, clippy, test).
+- The Rust version is pinned in `rust-toolchain.toml` (used by rustup locally and by CI). Bump it
+  only when the owner asks: change `channel`, run `task checks`, fix new lints in the same commit.
 - `task session` — save the AoC session cookie from the clipboard into `.env`.
 
 Underlying CLI (prefer it in skills, with explicit arguments):
