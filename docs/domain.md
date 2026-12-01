@@ -36,7 +36,7 @@ Background for working in this repo. Researched 2026-12-01.
 ## Anatomy of a day
 
 1. `src/solutions/yearYYYY/dayNN.rs` — `pub struct DayNN;` implementing `Solution`
-   (`part_one`, `part_two` returning `String`), example tests in `mod tests`.
+   (`part_one`, `part_two` returning the answer's real type, e.g. `u64`; the trait says `impl Display`), example tests in `mod tests`.
 2. `src/solutions/yearYYYY/mod.rs` — `pub mod dayNN;`
 3. `src/solutions/mod.rs` — line `N => yearYYYY::dayNN::DayNN,` in the year's block of `solutions! { … }`
    (or `DayNN::default()` for stateful days).
