@@ -19,7 +19,11 @@ impl TryFrom<String> for DayNumber {
     type Error = String;
 
     fn try_from(value: String) -> Result<Self, Self::Error> {
-        Ok(Self::new(value.trim_start_matches('0').parse().unwrap()))
+        value
+            .trim_start_matches('0')
+            .parse()
+            .map(Self::new)
+            .map_err(|e| format!("Invalid day number '{value}': {e}"))
     }
 }
 
@@ -66,5 +70,10 @@ mod tests {
         assert_eq!(1, DayNumber::try_from(String::from("01")).unwrap().number);
         assert_eq!(10, DayNumber::try_from(String::from("10")).unwrap().number);
         assert_eq!(24, DayNumber::try_from(String::from("24")).unwrap().number);
+    }
+
+    #[test]
+    fn try_from_string_rejects_non_numeric() {
+        assert!(DayNumber::try_from(String::from("abc")).is_err());
     }
 }

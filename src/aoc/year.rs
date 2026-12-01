@@ -1,61 +1,40 @@
 use clap::ValueEnum;
-use clap::builder::PossibleValue;
-use std::cmp::Ordering;
 use std::fmt::{Display, Formatter};
 
-#[derive(Clone, Debug, Eq, PartialEq, Copy)]
+#[derive(Clone, Debug, Eq, PartialEq, Copy, Ord, PartialOrd, ValueEnum)]
 pub enum Year {
+    #[value(name = "2015")]
     Year2015 = 2015,
+    #[value(name = "2016")]
     Year2016 = 2016,
+    #[value(name = "2023")]
     Year2023 = 2023,
+    #[value(name = "2024")]
     Year2024 = 2024,
+    #[value(name = "2025")]
     Year2025 = 2025,
 }
 
 impl Display for Year {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        let year = match self {
-            Self::Year2015 => "2015",
-            Self::Year2016 => "2016",
-            Self::Year2023 => "2023",
-            Self::Year2024 => "2024",
-            Self::Year2025 => "2025",
-        };
-
-        write!(f, "{}", year)
+        write!(f, "{}", *self as u16)
     }
 }
 
-impl Ord for Year {
-    fn cmp(&self, other: &Self) -> Ordering {
-        (*self as u32).cmp(&(*other as u32))
-    }
-}
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-impl PartialOrd for Year {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl ValueEnum for Year {
-    fn value_variants<'a>() -> &'a [Self] {
-        &[
-            Self::Year2015,
-            Self::Year2016,
-            Self::Year2023,
-            Self::Year2024,
-            Self::Year2025,
-        ]
+    #[test]
+    fn year_display_and_parse() {
+        assert_eq!("2024", Year::Year2024.to_string());
+        assert_eq!(Ok(Year::Year2016), Year::from_str("2016", false));
+        assert!(Year::from_str("2017", false).is_err());
     }
 
-    fn to_possible_value(&self) -> Option<PossibleValue> {
-        Some(match self {
-            Self::Year2015 => PossibleValue::new("2015"),
-            Self::Year2016 => PossibleValue::new("2016"),
-            Self::Year2023 => PossibleValue::new("2023"),
-            Self::Year2024 => PossibleValue::new("2024"),
-            Self::Year2025 => PossibleValue::new("2025"),
-        })
+    #[test]
+    fn years_are_ordered() {
+        assert!(Year::Year2015 < Year::Year2025);
+        assert!(Year::Year2024 > Year::Year2023);
     }
 }

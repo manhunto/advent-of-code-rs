@@ -10,6 +10,7 @@ use aoc::puzzle_part::PuzzlePart;
 use aoc::year::Year;
 use clap::{Parser, Subcommand};
 use dotenvy::dotenv;
+use std::process::ExitCode;
 
 mod aoc;
 mod commands;
@@ -60,17 +61,25 @@ fn parse_day(s: &str) -> Result<u8, String> {
     }
 }
 
-fn main() {
+fn main() -> ExitCode {
     dotenv().ok();
 
-    let cli = Cli::parse();
+    match run(Cli::parse()) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("Error: {e:#}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+fn run(cli: Cli) -> anyhow::Result<()> {
     let command = cli.command.unwrap_or(DEFAULT_CMD);
-    let day_option = cli.day;
-    let day_number_option = day_option.map(|d| DayNumber::try_from(d).unwrap());
-    let day_number: DayNumber = DayNumber::try_from(day_option.unwrap_or(1).to_string()).unwrap();
+    let day_number_option = cli.day.map(DayNumber::new);
+    let day_number = day_number_option.unwrap_or(DayNumber::new(1));
     let year = cli.year.unwrap_or(Year2025);
 
-    let puzzle_day = PuzzleDay::new(day_number, year).unwrap();
+    let puzzle_day = PuzzleDay::new(day_number, year).map_err(anyhow::Error::msg)?;
 
     match command {
         Command::Solve { submit_answer } => {

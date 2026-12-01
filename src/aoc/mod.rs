@@ -5,20 +5,22 @@ pub mod puzzle_day;
 pub mod puzzle_part;
 pub mod year;
 
+use anyhow::Context;
 use aoc_client::AocClient;
 use day_number::DayNumber;
 use year::Year;
 
-pub fn client(day_number: DayNumber, year: Year) -> AocClient {
-    let session = std::env::var("SESSION_COOKIE_ENV_VAR").unwrap();
+pub fn client(day_number: DayNumber, year: Year) -> anyhow::Result<AocClient> {
+    let session = std::env::var("SESSION_COOKIE_ENV_VAR")
+        .ok()
+        .filter(|s| !s.trim().is_empty())
+        .context("SESSION_COOKIE_ENV_VAR not set. Run: task session")?;
 
-    AocClient::builder()
-        .session_cookie(session)
-        .unwrap()
-        .year(year as i32)
-        .unwrap()
-        .day(u32::from(day_number))
-        .unwrap()
-        .build()
-        .unwrap()
+    let client = AocClient::builder()
+        .session_cookie(session)?
+        .year(year as i32)?
+        .day(u32::from(day_number))?
+        .build()?;
+
+    Ok(client)
 }

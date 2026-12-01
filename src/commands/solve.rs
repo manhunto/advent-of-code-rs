@@ -6,20 +6,22 @@ use crate::aoc::puzzle_day::PuzzleDay;
 use crate::aoc::puzzle_part::PuzzlePart;
 use crate::aoc::year::Year;
 use crate::solutions::solution;
+use anyhow::Context;
 use aoc_client::SubmissionOutcome;
 use std::fmt::{Display, Formatter};
 use std::time::{Duration, Instant};
 
-pub fn solve(puzzle_day: PuzzleDay, submit_answer: Option<PuzzlePart>) {
+pub fn solve(puzzle_day: PuzzleDay, submit_answer: Option<PuzzlePart>) -> anyhow::Result<()> {
     let day_number = puzzle_day.day_number();
     let year = puzzle_day.year();
 
     let solution = solution(puzzle_day);
 
-    let input = match read_input(day_number.to_string().as_str(), year) {
-        Ok(val) => val,
-        Err(_) => panic!("Failed to read input. Download it first."), // todo better handle errors
-    };
+    let input = read_input(day_number.to_string().as_str(), year).with_context(|| {
+        format!(
+            "Failed to read input. Download it first: cargo run -- -d{day_number} -y{year} input"
+        )
+    })?;
 
     let expected = read_output(day_number.to_string().as_str(), year);
 
@@ -37,7 +39,7 @@ pub fn solve(puzzle_day: PuzzleDay, submit_answer: Option<PuzzlePart>) {
         submit_answer,
         result_part_one,
         result_part_two,
-    );
+    )
 }
 
 fn submit_answer_function(
@@ -46,7 +48,7 @@ fn submit_answer_function(
     submit_answer: Option<PuzzlePart>,
     result_part_one: SolutionResult,
     result_part_two: SolutionResult,
-) -> bool {
+) -> anyhow::Result<()> {
     if let Some(part) = submit_answer {
         println!("=== Submitting answer ===");
         let solution_result = match part.clone() {
@@ -58,11 +60,11 @@ fn submit_answer_function(
             println!("There is already expected answer - {}", expected);
             println!("Submitting skipped");
 
-            return true;
+            return Ok(());
         }
 
         println!("Submitting answer..");
-        let client = client(day_number, year);
+        let client = client(day_number, year)?;
         let outcome = client.submit_answer(part.clone(), solution_result.current);
 
         match outcome {
@@ -84,7 +86,8 @@ fn submit_answer_function(
             Err(err) => println!("There is an communication error with AoC server: {}", err),
         }
     };
-    false
+
+    Ok(())
 }
 
 fn run(
