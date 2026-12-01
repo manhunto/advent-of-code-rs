@@ -20,7 +20,7 @@ mod tests {
 
     #[test]
     #[ignore = "unsolved"]
-    fn part_one_example() {
+    fn part_one_example_test() {
         assert_eq!("__EXPECTED__", DayN.part_one(EXAMPLE));
     }
 }

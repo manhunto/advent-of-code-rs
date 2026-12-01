@@ -38,6 +38,12 @@ Do not read `docs/map/` unless running `/hint`, `/optimize`, `/rust-review`, `/r
 
 **Never submit answers**: no `solve -a…`, no `task submit` (not even with `--yes`) — they post to adventofcode.com.
 
+## Writing code
+
+Any Rust code Claude writes or refactors (🟡 implementations, applied reviews, infrastructure)
+follows `docs/code-style.md`: readability first, same shape as the existing solutions, no comments.
+When the owner's feedback reveals a convention, add it to `docs/code-style.md` right away and say so.
+
 ## When the owner says a solution is ready
 
 1. Run the part's example test: `cargo test yearYYYY::dayNN -- --ignored`.

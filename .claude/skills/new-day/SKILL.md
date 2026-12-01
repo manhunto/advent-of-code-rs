@@ -66,7 +66,7 @@ never comment on how to solve the puzzle.
    **last** emphasized value of that part. Replace `__EXAMPLE__` with the block (verbatim,
    inside `r#"…"#`) and `__EXPECTED__` with the answer. If you cannot tell which block or value
    is right, leave the placeholders and say so — do not guess.
-8. If `--- Part 2 ---` is present, add a `part_two_example` test the same way (also
+8. If `--- Part 2 ---` is present, add a `part_two_example_test` test the same way (also
    `#[ignore = "unsolved"]`; add a second constant `EXAMPLE_2` only if part 2 uses a different block).
 9. Add a row to the `# YYYY` table in `readme.md`, in day order, matching existing rows:
    `| [Day N: <Title>](src/solutions/yearYYYY/dayNN.rs) |  | - | - |`

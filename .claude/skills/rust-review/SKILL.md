@@ -8,7 +8,13 @@ disable-model-invocation: true
 # Rust review
 
 Target: `$ARGUMENTS` — a file, or `day year`; default is the current `git diff` (staged and
-unstaged). The owner is learning Rust: the goal is that they understand *why*.
+unstaged); if that is empty, the most recently committed day. The owner is learning Rust: the
+goal is that they understand *why*.
+
+**Read `docs/code-style.md` first.** Readability is the top priority: every suggestion and every
+applied change must fit the house style there (shape of a day, enums for part differences,
+`FromStr` for parsing, no comments). Never trade readability for cleverness — no generic
+closure parameters, no rare combinators when plain code reads better.
 
 ## Solved vs unsolved code
 
@@ -39,7 +45,7 @@ Determine per part whether it is solved (readme stars, or ✅ in
 Findings ranked by learning value, each with:
 - `file:line` and what to change;
 - **why** this is idiomatic / what problem it prevents;
-- a small illustrative snippet that is **not** taken from the puzzle logic.
+- a small illustrative snippet in the house style, **not** taken from the puzzle logic.
 
 End with: "Say 'zrób' (all) or list numbers to apply." Apply only what the owner picks; never
 change algorithmic behaviour of unsolved parts. After applying, run `task checks`.
