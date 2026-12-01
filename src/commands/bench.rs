@@ -47,9 +47,17 @@ pub fn bench(puzzle_day: PuzzleDay, update_readme: bool) -> anyhow::Result<()> {
     let expected = read_output(&day, year);
     let solution = solution(puzzle_day);
 
-    let part_one = measure(|| solution.part_one(&input), &expected, PuzzlePart::PartOne);
+    let part_one = measure(
+        || solution.answer(PuzzlePart::PartOne, &input),
+        &expected,
+        PuzzlePart::PartOne,
+    );
     print_measurement(1, &part_one);
-    let part_two = measure(|| solution.part_two(&input), &expected, PuzzlePart::PartTwo);
+    let part_two = measure(
+        || solution.answer(PuzzlePart::PartTwo, &input),
+        &expected,
+        PuzzlePart::PartTwo,
+    );
     print_measurement(2, &part_two);
 
     if update_readme {

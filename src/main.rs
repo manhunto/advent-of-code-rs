@@ -1,3 +1,5 @@
+#![allow(refining_impl_trait)]
+
 extern crate core;
 
 use crate::aoc::puzzle_day::PuzzleDay;

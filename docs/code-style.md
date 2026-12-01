@@ -14,22 +14,26 @@ rule plus, if useful, a tiny example — and mentions that it did.
 pub struct Day07;
 
 impl Solution for Day07 {
-    fn part_one(&self, input: &str) -> String {
+    fn part_one(&self, input: &str) -> u64 {
         self.solve(input, Mode::Simple)
     }
 
-    fn part_two(&self, input: &str) -> String {
+    fn part_two(&self, input: &str) -> u64 {
         self.solve(input, Mode::WithConcatenation)
     }
 }
 
 impl Day07 {
-    fn solve(&self, input: &str, mode: Mode) -> String { /* ... */ }
+    fn solve(&self, input: &str, mode: Mode) -> u64 { /* ... */ }
 
     fn parse(input: &str) -> Vec<Equation> { /* ... */ }
 }
 ```
 
+- `part_one` / `part_two` return the answer's real type (`u64`, `usize`, `String`, …): the trait
+  says `-> impl Display` and the runner turns it into text. Tests compare the value itself
+  (`assert_eq!(186276, Day01.part_one(EXAMPLE))`). Older days still return `String`; that is
+  fine, no need to migrate them.
 - `part_one` / `part_two` stay one-liners delegating to `self.solve(...)` (84 of 101 days have an
   `impl DayNN` block with helpers like `solve`, `parse`).
 - The difference between parts is a **parameter with a telling name**: a number (`self.solve(input, 12)`),
@@ -70,7 +74,8 @@ impl Day07 {
 
 ## Expressions
 
-- Iterator chains ending in `.sum::<T>().to_string()` / `.product::<T>().to_string()`.
+- Iterator chains ending in `.sum()` / `.product()` (no `.to_string()`; the return type drives
+  the turbofish).
 - Common `itertools` adaptors are welcome (`counts`, `collect_tuple`, `sorted_by_key`,
   `tuple_windows`, `array_combinations`); rare ones only if they read better than plain code.
 - `match` on an enum to show the per-variant difference explicitly.

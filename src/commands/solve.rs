@@ -26,11 +26,11 @@ pub fn solve(puzzle_day: PuzzleDay, submit_answer: Option<PuzzlePart>) -> anyhow
 
     let expected = read_output(day_number.to_string().as_str(), year);
 
-    let solve_fn_part_one = || solution.part_one(&input);
+    let solve_fn_part_one = || solution.answer(PuzzlePart::PartOne, &input);
     let result_part_one = run(PuzzlePart::PartOne, &solve_fn_part_one, expected.clone());
     println!("{}", result_part_one);
 
-    let solve_fn_part_two = || solution.part_two(&input);
+    let solve_fn_part_two = || solution.answer(PuzzlePart::PartTwo, &input);
     let result_part_two = run(PuzzlePart::PartTwo, &solve_fn_part_two, expected);
     println!("{}", result_part_two);
 

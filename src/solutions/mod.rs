@@ -1,5 +1,7 @@
 use crate::aoc::puzzle_day::PuzzleDay;
+use crate::aoc::puzzle_part::PuzzlePart;
 use crate::aoc::year::Year;
+use std::fmt::Display;
 
 mod year2015;
 mod year2016;
@@ -9,11 +11,24 @@ mod year2025;
 mod year2026;
 
 pub trait Solution {
-    fn part_one(&self, input: &str) -> String;
-    fn part_two(&self, input: &str) -> String;
+    fn part_one(&self, input: &str) -> impl Display;
+    fn part_two(&self, input: &str) -> impl Display;
 }
 
-pub fn solution(puzzle_day: PuzzleDay) -> Box<dyn Solution> {
+pub trait Answers {
+    fn answer(&self, part: PuzzlePart, input: &str) -> String;
+}
+
+impl<S: Solution> Answers for S {
+    fn answer(&self, part: PuzzlePart, input: &str) -> String {
+        match part {
+            PuzzlePart::PartOne => self.part_one(input).to_string(),
+            PuzzlePart::PartTwo => self.part_two(input).to_string(),
+        }
+    }
+}
+
+pub fn solution(puzzle_day: PuzzleDay) -> Box<dyn Answers> {
     let i: u8 = puzzle_day.day_number().into();
 
     match puzzle_day.year() {

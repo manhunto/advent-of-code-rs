@@ -71,7 +71,7 @@ never comment on how to solve the puzzle.
 9. Add a row to the `# YYYY` table in `readme.md`, in day order, matching existing rows:
    `| [Day N: <Title>](src/solutions/yearYYYY/dayNN.rs) |  | - | - |`
    If there was no `Title:` line, use `?` as the title and mention it in the report.
-10. Run `task checks`. It must pass (example tests are ignored, so `"0"` is fine).
+10. Run `task checks`. It must pass (example tests are ignored, so the template `0` is fine).
 11. Commit only the files above:
     ```
     chore(N/YYYY): init day

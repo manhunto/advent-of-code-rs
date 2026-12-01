@@ -5,17 +5,17 @@ use std::cmp::Reverse;
 pub struct Day01;
 
 impl Solution for Day01 {
-    fn part_one(&self, input: &str) -> String {
+    fn part_one(&self, input: &str) -> u64 {
         self.solve(input, Order::MostFrequentFirst)
     }
 
-    fn part_two(&self, input: &str) -> String {
+    fn part_two(&self, input: &str) -> u64 {
         self.solve(input, Order::LeastFrequentFirst)
     }
 }
 
 impl Day01 {
-    fn solve(&self, input: &str, order: Order) -> String {
+    fn solve(&self, input: &str, order: Order) -> u64 {
         let mut frequencies: Vec<(u64, usize)> = Self::parse(input)
             .into_iter()
             .counts()
@@ -27,8 +27,7 @@ impl Day01 {
             .iter()
             .take(3)
             .map(|(number, _)| number)
-            .product::<u64>()
-            .to_string()
+            .product()
     }
 
     fn parse(input: &str) -> Vec<u64> {
@@ -82,11 +81,11 @@ mod tests {
 
     #[test]
     fn part_one_example_test() {
-        assert_eq!("186276", Day01.part_one(EXAMPLE));
+        assert_eq!(186276, Day01.part_one(EXAMPLE));
     }
 
     #[test]
     fn part_two_example_test() {
-        assert_eq!("193050", Day01.part_two(EXAMPLE));
+        assert_eq!(193050, Day01.part_two(EXAMPLE));
     }
 }

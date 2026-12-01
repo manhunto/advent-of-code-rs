@@ -7,7 +7,7 @@ Talk to the owner in the language they write in (usually Polish); repo files sta
 ## Rules for unsolved puzzles (the three baskets)
 
 A part is unsolved when its readme row has fewer stars than the day has parts, or its function
-still returns the template `"0"`.
+still returns the template `0`.
 
 🟢 **Do it on your own** (reveals nothing about the solution):
 - scaffolding a day/year, registration in `mod.rs`, readme rows, timings;

@@ -15,7 +15,7 @@ Shortcuts (`task --list`): `task solve | input | output | example | bench | test
 
 | Day                                                  | Solved | Part 1 time (ms) | Part 2 time (ms) |
 |------------------------------------------------------|:------:|-----------------:|-----------------:|
-| [Day 1: Dusty Shed](src/solutions/year2026/day01.rs) |   ⭐⭐   |            0.102 |            0.082 |
+| [Day 1: Dusty Shed](src/solutions/year2026/day01.rs) |   ⭐⭐   |            0.081 |            0.083 |
 
 # 2025
 
