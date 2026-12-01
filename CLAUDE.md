@@ -38,6 +38,15 @@ Do not read `docs/map/` unless running `/hint`, `/optimize`, `/rust-review`, `/r
 
 **Never run `solve` with `-a`** — it submits answers to adventofcode.com.
 
+## When the owner says a solution is ready
+
+1. Run the part's example test: `cargo test yearYYYY::dayNN -- --ignored`.
+2. Run the real input: `cargo run --release -- -dN -yYYYY solve`; show answers and times.
+3. If something does not match, report only expected vs actual — never why or where (🔴).
+4. Submitting is the owner's job (`solve -a1` / `-a2`); never submit.
+5. After a correct submission: `cargo run -- -dN -yYYYY output`, then the `commit` skill
+   (removes `#[ignore]`, writes readme stars/timings via `bench --readme`, updates the map).
+
 ## Commands
 
 - `task checks` — fmt, clippy (`--tests -D warnings`), build, test. Must pass before commits.
