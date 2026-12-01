@@ -1,6 +1,7 @@
 pub mod day_number;
 pub mod expected_result;
 pub mod file_system;
+pub mod invalid_answers;
 pub mod puzzle_day;
 pub mod puzzle_part;
 pub mod year;

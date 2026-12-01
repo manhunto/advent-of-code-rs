@@ -8,6 +8,7 @@ enum ResourceType {
     Inputs,
     Outputs,
     Puzzles,
+    Invalid,
     #[cfg(test)]
     Examples,
 }
@@ -18,6 +19,7 @@ impl Display for ResourceType {
             ResourceType::Inputs => "inputs",
             ResourceType::Outputs => "outputs",
             ResourceType::Puzzles => "puzzles",
+            ResourceType::Invalid => "invalid",
             #[cfg(test)]
             ResourceType::Examples => "examples",
         };
@@ -54,12 +56,23 @@ pub fn read_puzzle(day: &str, year: Year) -> std::io::Result<String> {
 }
 
 pub fn write_puzzle(day: &str, year: Year, html: &str) -> std::io::Result<()> {
-    let file_path = puzzle_path(day, year);
-    if let Some(dir) = std::path::Path::new(&file_path).parent() {
+    write_creating_dir(&puzzle_path(day, year), html)
+}
+
+pub fn read_invalid(day: &str, year: Year) -> String {
+    read(ResourceType::Invalid, day, year).unwrap_or_default()
+}
+
+pub fn write_invalid(day: &str, year: Year, content: &str) -> std::io::Result<()> {
+    write_creating_dir(&build_path(ResourceType::Invalid, day, year), content)
+}
+
+fn write_creating_dir(file_path: &str, content: &str) -> std::io::Result<()> {
+    if let Some(dir) = std::path::Path::new(file_path).parent() {
         fs::create_dir_all(dir)?;
     }
 
-    fs::write(file_path, html)
+    fs::write(file_path, content)
 }
 
 pub fn puzzle_path(day: &str, year: Year) -> String {
@@ -82,6 +95,7 @@ fn build_path(resource_type: ResourceType, day: &str, year: Year) -> String {
         ResourceType::Inputs => "in",
         ResourceType::Outputs => "out",
         ResourceType::Puzzles => "html",
+        ResourceType::Invalid => "txt",
         #[cfg(test)]
         ResourceType::Examples => "in",
     };

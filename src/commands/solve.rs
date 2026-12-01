@@ -1,7 +1,8 @@
 use crate::aoc::client;
 use crate::aoc::day_number::DayNumber;
 use crate::aoc::expected_result::ExpectedResult;
-use crate::aoc::file_system::{read_input, read_output};
+use crate::aoc::file_system::{read_input, read_invalid, read_output, write_invalid};
+use crate::aoc::invalid_answers::{is_known_invalid, record_invalid};
 use crate::aoc::puzzle_day::PuzzleDay;
 use crate::aoc::puzzle_part::PuzzlePart;
 use crate::aoc::year::Year;
@@ -63,14 +64,27 @@ fn submit_answer_function(
             return Ok(());
         }
 
+        let day = day_number.to_string();
+        let answer = solution_result.current;
+        let invalid = read_invalid(&day, year);
+        if is_known_invalid(&invalid, &part, &answer) {
+            println!("❌ This answer was already rejected before. Not submitting.");
+
+            return Ok(());
+        }
+
         println!("Submitting answer..");
         let client = client(day_number, year)?;
-        let outcome = client.submit_answer(part.clone(), solution_result.current);
+        let outcome = client.submit_answer(part.clone(), &answer);
 
         match outcome {
             Ok(o) => match o {
                 SubmissionOutcome::Correct => println!("✅ Answer is correct"),
-                SubmissionOutcome::Incorrect => println!("❌ Answer is incorrect. Try again"),
+                SubmissionOutcome::Incorrect => {
+                    println!("❌ Answer is incorrect. Try again");
+                    write_invalid(&day, year, &record_invalid(&invalid, &part, &answer))
+                        .context("Failed to remember the incorrect answer")?;
+                }
                 SubmissionOutcome::Wait => println!(
                     "⏳ Another answer submitted too early. Wait and submit again in a while"
                 ),
