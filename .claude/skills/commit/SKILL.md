@@ -1,7 +1,7 @@
 ---
 name: commit
 description: Commit current changes in this repo's Conventional Commit style; when a day part got solved, update readme stars/timings and the knowledge maps in docs/map. Use ONLY when the owner explicitly asks to commit in this turn - never on your own initiative after finishing work.
-argument-hint: "[message hint]"
+argument-hint: "[co-authored] [message hint]"
 model: sonnet
 context: fork
 background: false
@@ -36,7 +36,9 @@ Never stage `.env`, inputs, outputs, cached puzzles or anything git-ignored.
   Types: `feat` (solution/part), `fix`, `perf`, `refactor`, `test`, `chore`.
 - General code or tooling: unscoped (`feat: …`, `refactor: …`, `chore: …`, `docs: …`).
 - Lowercase imperative summary, no trailing period. Body only if it adds information.
-- No `Co-Authored-By` or other AI attribution trailers.
+- Attribution: only if the arguments contain `co-authored`, end the message with a blank line and
+  `Co-Authored-By: Claude <noreply@anthropic.com>`. Otherwise no trailer. (You cannot see who
+  wrote the code; the caller decides.)
 - One commit; split only when the diff obviously mixes unrelated changes. Never push.
 
 ## 3. When a day part became solved

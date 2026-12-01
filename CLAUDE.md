@@ -64,7 +64,11 @@ Underlying CLI (prefer it in skills, with explicit arguments):
 
 Conventional Commits. Day work: `type(N/YYYY): …` without a leading zero
 (`feat(14/2016): …`, `chore(1/2026): init day`). General/tooling: unscoped (`chore: …`).
-No `Co-Authored-By` or other AI attribution trailers. Never push unless asked.
+Attribution: add `Co-Authored-By: Claude <noreply@anthropic.com>` only when Claude wrote most of
+the commit's non-mechanical content (tooling, skills, CLI, a refactor applied on request, an
+approach the owner described). No trailer for the owner's own solutions (even with Claude's
+bench/readme/map updates) or for `new-day`/`new-year` scaffolding. When starting the `commit`
+skill for your own work, pass `co-authored` in its arguments. Never push unless asked.
 
 ## Skills
 
