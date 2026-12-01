@@ -1,42 +1,56 @@
 use crate::solutions::Solution;
+use itertools::Itertools;
 use std::cmp::Reverse;
-use std::collections::HashMap;
 
 pub struct Day01;
 
 impl Solution for Day01 {
     fn part_one(&self, input: &str) -> String {
-        let mut map: HashMap<&str, u16> = HashMap::new();
-
-        for line in input.lines() {
-            map.entry(line).and_modify(|v| *v += 1).or_insert(1);
-        }
-        let mut sorted: Vec<_> = map.iter().collect();
-        sorted.sort_by_key(|&(k, v)| (Reverse(*v), *k));
-
-        sorted
-            .iter()
-            .take(3)
-            .map(|(k, _)| k.parse::<usize>().unwrap())
-            .product::<usize>()
-            .to_string()
+        self.solve(input, Order::MostFrequentFirst)
     }
 
     fn part_two(&self, input: &str) -> String {
-        let mut map: HashMap<&str, u16> = HashMap::new();
+        self.solve(input, Order::LeastFrequentFirst)
+    }
+}
 
-        for line in input.lines() {
-            map.entry(line).and_modify(|v| *v += 1).or_insert(1);
-        }
-        let mut sorted: Vec<_> = map.iter().collect();
-        sorted.sort_by_key(|&(k, v)| (*v, *k));
+impl Day01 {
+    fn solve(&self, input: &str, order: Order) -> String {
+        let mut frequencies: Vec<(u64, usize)> = Self::parse(input)
+            .into_iter()
+            .counts()
+            .into_iter()
+            .collect();
+        order.sort(&mut frequencies);
 
-        sorted
+        frequencies
             .iter()
             .take(3)
-            .map(|(k, _)| k.parse::<usize>().unwrap())
-            .product::<usize>()
+            .map(|(number, _)| number)
+            .product::<u64>()
             .to_string()
+    }
+
+    fn parse(input: &str) -> Vec<u64> {
+        input.lines().map(|line| line.parse().unwrap()).collect()
+    }
+}
+
+enum Order {
+    MostFrequentFirst,
+    LeastFrequentFirst,
+}
+
+impl Order {
+    fn sort(&self, frequencies: &mut [(u64, usize)]) {
+        match self {
+            Order::MostFrequentFirst => {
+                frequencies.sort_by_key(|&(number, count)| (Reverse(count), number))
+            }
+            Order::LeastFrequentFirst => {
+                frequencies.sort_by_key(|&(number, count)| (count, number))
+            }
+        }
     }
 }
 
@@ -67,12 +81,12 @@ mod tests {
 76"#;
 
     #[test]
-    fn part_one_example() {
+    fn part_one_example_test() {
         assert_eq!("186276", Day01.part_one(EXAMPLE));
     }
 
     #[test]
-    fn part_two_example() {
+    fn part_two_example_test() {
         assert_eq!("193050", Day01.part_two(EXAMPLE));
     }
 }
