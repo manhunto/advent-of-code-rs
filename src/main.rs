@@ -2,6 +2,7 @@ extern crate core;
 
 use crate::aoc::puzzle_day::PuzzleDay;
 use crate::aoc::year::Year::Year2025;
+use crate::commands::example::show_examples;
 use crate::commands::input::download_input;
 use crate::commands::output::download_output;
 use crate::commands::solve::solve;
@@ -51,6 +52,16 @@ enum Command {
         #[arg(short, long, help = "Force download even if exists")]
         force: bool,
     },
+    /// Caches the puzzle page locally and prints its example blocks and emphasized values
+    #[clap(short_flag = 'e')]
+    Example {
+        #[arg(
+            short,
+            long,
+            help = "Download the puzzle page again (e.g. after part one is solved)"
+        )]
+        refresh: bool,
+    },
 }
 
 fn parse_day(s: &str) -> Result<u8, String> {
@@ -91,5 +102,9 @@ fn run(cli: Cli) -> anyhow::Result<()> {
             download_input(puzzle_day)
         }
         Command::Output { force } => download_output(day_number_option, year, force),
+        Command::Example { refresh } => {
+            println!("=== Day {} in {} ===", day_number, year);
+            show_examples(puzzle_day, refresh)
+        }
     }
 }

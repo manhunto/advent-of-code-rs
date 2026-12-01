@@ -7,6 +7,7 @@ use std::fs::read_to_string;
 enum ResourceType {
     Inputs,
     Outputs,
+    Puzzles,
     #[cfg(test)]
     Examples,
 }
@@ -16,6 +17,7 @@ impl Display for ResourceType {
         let resource_type = match self {
             ResourceType::Inputs => "inputs",
             ResourceType::Outputs => "outputs",
+            ResourceType::Puzzles => "puzzles",
             #[cfg(test)]
             ResourceType::Examples => "examples",
         };
@@ -47,6 +49,23 @@ pub fn read_output(day: &str, year: Year) -> ExpectedResult {
     ExpectedResult::from(content.unwrap_or_default())
 }
 
+pub fn read_puzzle(day: &str, year: Year) -> std::io::Result<String> {
+    read(ResourceType::Puzzles, day, year)
+}
+
+pub fn write_puzzle(day: &str, year: Year, html: &str) -> std::io::Result<()> {
+    let file_path = puzzle_path(day, year);
+    if let Some(dir) = std::path::Path::new(&file_path).parent() {
+        fs::create_dir_all(dir)?;
+    }
+
+    fs::write(file_path, html)
+}
+
+pub fn puzzle_path(day: &str, year: Year) -> String {
+    build_path(ResourceType::Puzzles, day, year)
+}
+
 #[cfg(test)]
 pub fn read_example(day: &str, year: Year) -> String {
     read(ResourceType::Examples, day, year).unwrap()
@@ -62,6 +81,7 @@ fn build_path(resource_type: ResourceType, day: &str, year: Year) -> String {
     let format = match resource_type {
         ResourceType::Inputs => "in",
         ResourceType::Outputs => "out",
+        ResourceType::Puzzles => "html",
         #[cfg(test)]
         ResourceType::Examples => "in",
     };
