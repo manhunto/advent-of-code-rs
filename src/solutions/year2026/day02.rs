@@ -1,14 +1,13 @@
 use crate::solutions::Solution;
-use std::fmt::Display;
 
 pub struct Day02;
 
 impl Solution for Day02 {
-    fn part_one(&self, _input: &str) -> impl Display {
+    fn part_one(&self, _input: &str) -> u64 {
         0
     }
 
-    fn part_two(&self, _input: &str) -> impl Display {
+    fn part_two(&self, _input: &str) -> u64 {
         0
     }
 }
@@ -17,11 +16,12 @@ impl Solution for Day02 {
 mod tests {
     use super::*;
 
-    const EXAMPLE: &str = r#"__EXAMPLE__"#;
-
     #[test]
     #[ignore = "unsolved"]
     fn part_one_example_test() {
-        assert_eq!("__EXPECTED__", Day02.part_one(EXAMPLE).to_string());
+        assert_eq!(16, Day02.part_one("obbvb"));
+        assert_eq!(11, Day02.part_one("roygbv"));
+        assert_eq!(30, Day02.part_one("vbgyor"));
+        assert_eq!(35, Day02.part_one("vvvvvv"));
     }
 }

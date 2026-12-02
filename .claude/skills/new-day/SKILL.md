@@ -62,8 +62,20 @@ never comment on how to solve the puzzle.
 7. Choose the example for part 1: usually the first block introduced with "For example".
    If unsure, read the cached HTML around the blocks. The expected answer is normally the
    **last** emphasized value of that part. Replace `__EXAMPLE__` with the block (verbatim,
-   inside `r#"…"#`) and `__EXPECTED__` with the answer. If you cannot tell which block or value
-   is right, leave the placeholders and say so — do not guess.
+   inside `r#"…"#`) and `__EXPECTED__` with the answer as a bare number (`assert_eq!(16, …)`).
+   The template returns `u64`; if the answer is not a whole number, change both return types to
+   `String` (and `0` to `String::new()`) and quote the expected value.
+   **Inline examples:** when the examples are short one-line inputs in the prose (e.g. "a program
+   `obbvb` … total distance of `16`", "Here are a few more examples: …"), the code blocks are only
+   walkthrough diagrams, not puzzle input. Then read the cached HTML text, drop the `EXAMPLE`
+   constant and write one `assert_eq!` per example in the test, in page order:
+   ```rust
+   assert_eq!(16, DayNN.part_one("obbvb"));
+   assert_eq!(11, DayNN.part_one("roygbv"));
+   ```
+   Take every input/answer pair stated in the text. If you cannot tell which block or value
+   is right, do not guess: remove `use super::*;` and the `EXAMPLE` constant, make the test body
+   `todo!("fill in the example")` (an unquoted `__EXPECTED__` would not compile) and say so.
 8. If `--- Part 2 ---` is present, add a `part_two_example_test` test the same way (also
    `#[ignore = "unsolved"]`; add a second constant `EXAMPLE_2` only if part 2 uses a different block).
 9. Add a row to the `# YYYY` table in `readme.md`, in day order, matching existing rows:
