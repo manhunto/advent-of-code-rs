@@ -1,6 +1,7 @@
 use crate::solutions::Solution;
 use itertools::Itertools;
 use std::collections::{HashMap, HashSet};
+use std::str::Bytes;
 
 const COLORS: &[u8; 6] = b"roygbv";
 const START: u8 = b'r';
@@ -10,20 +11,24 @@ pub struct Day02;
 impl Solution for Day02 {
     fn part_one(&self, input: &str) -> usize {
         std::iter::once(START)
-            .chain(input.trim().bytes())
+            .chain(Self::colors(input))
             .tuple_windows()
             .map(|(from, to)| Self::distance(from, to))
             .sum()
     }
 
     fn part_two(&self, input: &str) -> usize {
-        let counts = input.trim().bytes().counts();
+        let counts = Self::colors(input).counts();
 
         Self::repeat_distance(&counts) + Self::path_distance(counts.into_keys().collect())
     }
 }
 
 impl Day02 {
+    fn colors(input: &str) -> Bytes<'_> {
+        input.trim().bytes()
+    }
+
     fn repeat_distance(counts: &HashMap<u8, usize>) -> usize {
         counts
             .values()
