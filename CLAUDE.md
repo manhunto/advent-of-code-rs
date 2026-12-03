@@ -90,7 +90,7 @@ skill for your own work, pass `co-authored` in its arguments. Never push unless 
 ## Skills
 
 Claude may start `rust`, `new-day`, `new-year` and `commit` (the latter only when the owner
-explicitly asks to commit). `hint`, `optimize`, `retro` and `rust-review` start only when the
+explicitly asks to commit, or approves `/rust-review` findings — see that skill). `hint`, `optimize`, `retro` and `rust-review` start only when the
 owner types the slash command — never invoke them yourself.
 
 - `/new-day <day> [year]` — scaffold a day, fetch input and example, ignored example test.

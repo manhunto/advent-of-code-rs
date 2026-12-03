@@ -52,7 +52,8 @@ Findings ranked by learning value, each with:
 End with: "Say 'zrób' (all) or list numbers to apply." Apply only what the owner picks; never
 change algorithmic behaviour of unsolved parts. After applying, run `task checks`.
 
-When the owner asks to commit the applied findings, make **one commit per finding**, even when
-they were picked together ("5, 6 i zacommituj"): apply one finding → `task checks` → `commit`
-skill (with `co-authored`) → next finding. Group them only if the owner explicitly asks to.
+Approving findings ("zrób", or a list of numbers) also approves committing them: commit right
+away without asking, **one commit per finding**, even when they were picked together: apply one
+finding → `task checks` → `commit` skill (with `co-authored`) → next finding. Group them only if
+the owner explicitly asks to. Never push unless the owner asks.
 Answer in the owner's language.

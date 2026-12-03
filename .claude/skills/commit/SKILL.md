@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Commit current changes in this repo's Conventional Commit style; when a day part got solved, update readme stars/timings and the knowledge maps in docs/map. Use ONLY when the owner explicitly asks to commit in this turn - never on your own initiative after finishing work.
+description: Commit current changes in this repo's Conventional Commit style; when a day part got solved, update readme stars/timings and the knowledge maps in docs/map. Use ONLY when the owner explicitly asks to commit in this turn, or has approved /rust-review findings (one commit per finding) - never on your own initiative after finishing work.
 argument-hint: "[co-authored] [message hint]"
 model: sonnet
 context: fork
