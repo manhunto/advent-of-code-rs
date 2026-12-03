@@ -50,10 +50,14 @@ impl Day02 {
             return COLORS.len();
         }
 
-        let from_position = COLORS.iter().position(|&color| color == from).unwrap();
-        let to_position = COLORS.iter().position(|&color| color == to).unwrap();
+        (Self::position(to) + COLORS.len() - Self::position(from)) % COLORS.len()
+    }
 
-        (to_position + COLORS.len() - from_position) % COLORS.len()
+    fn position(color: u8) -> usize {
+        COLORS
+            .iter()
+            .position(|&candidate| candidate == color)
+            .unwrap()
     }
 }
 
