@@ -29,6 +29,8 @@ Determine per part whether it is solved (readme stars, or ✅ in
 
 ## What to look for
 
+- **Simplification:** the same behaviour in less or plainer code (repeated lines into a named
+  helper, inline steps into named steps, needless type annotations or temporaries).
 - Naming, function size, early returns, needless `clone()`/allocations, borrowing vs owning.
 - Iterator chains vs index loops; `Option`/`Result` combinators; `?` instead of `unwrap`.
 - Parsing via `FromStr` / `TryFrom` instead of ad-hoc splitting in the solver.
