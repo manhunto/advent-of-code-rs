@@ -18,16 +18,13 @@ impl Solution for Day02 {
     }
 
     fn part_two(&self, input: &str) -> usize {
-        let mut vec = std::iter::once(b'r')
-            .chain(input.trim().bytes())
-            .collect::<Vec<_>>();
-        let mut pointer = vec.remove(0);
-        let mut map = vec.iter().counts();
+        let mut pointer = b'r';
+        let mut map = input.trim().bytes().counts();
         let mut moves = 0usize;
 
-        while let Some((&next, step)) = map
+        while let Some((next, step)) = map
             .iter()
-            .map(|(&name, _)| (name, distance(pointer, *name)))
+            .map(|(&name, _)| (name, distance(pointer, name)))
             .max_by_key(|&(_, s)| s)
         {
             moves += step;
