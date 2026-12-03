@@ -46,6 +46,7 @@ solutions! {
     Year2026 {
         1 => year2026::day01::Day01,
         2 => year2026::day02::Day02,
+        3 => year2026::day03::Day03,
     }
     Year2025 {
         1 => year2025::day01::Day01,
