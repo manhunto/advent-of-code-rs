@@ -11,9 +11,7 @@ Arguments: `$ARGUMENTS` — day and year (infer from the conversation if missing
 
 ## Precondition
 
-Both parts must be solved: both show ✅ in `cargo run --release -- -dN -yYYYY solve`
-(or readme ⭐⭐; for the last day of a year, part 1 plus the free part 2). Otherwise refuse
-and suggest `/hint`. The puzzle is the owner's now, so code is allowed from here on.
+Both parts must be solved: both show ✅ in `cargo run --release -- -dN -yYYYY solve` (or readme ⭐⭐; for the last day of a year, part 1 plus the free part 2). Otherwise refuse and suggest `/hint`. The puzzle is the owner's now, so code is allowed from here on.
 
 ## Discuss
 
@@ -26,6 +24,4 @@ Read the puzzle (`resources/YYYY/puzzles/NN.html`), the owner's solution, `docs/
 
 ## Lessons
 
-Ask whether to record a one-line "Lessons" note. Only if the owner agrees, append it to the
-day's Notes cell in `docs/map/YYYY.md` (still facts, e.g. "Lesson: cycle detection pays off").
-Answer in the owner's language.
+Ask whether to record a one-line "Lessons" note. Only if the owner agrees, append it to the day's Notes cell in `docs/map/YYYY.md` (still facts, e.g. "Lesson: cycle detection pays off"). Answer in the owner's language.
