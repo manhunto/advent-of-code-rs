@@ -5,16 +5,11 @@ pub struct Day02;
 
 impl Solution for Day02 {
     fn part_one(&self, input: &str) -> usize {
-        let mut moves = 0usize;
-
-        for (a, b) in std::iter::once(b'r')
+        std::iter::once(b'r')
             .chain(input.trim().bytes())
             .tuple_windows()
-        {
-            moves += distance(a, b);
-        }
-
-        moves
+            .map(|(a, b)| distance(a, b))
+            .sum()
     }
 
     fn part_two(&self, input: &str) -> usize {
