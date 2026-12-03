@@ -2,11 +2,14 @@ use crate::solutions::Solution;
 use itertools::Itertools;
 use std::collections::hash_map::Entry;
 
+const COLORS: &[u8; 6] = b"roygbv";
+const START: u8 = b'r';
+
 pub struct Day02;
 
 impl Solution for Day02 {
     fn part_one(&self, input: &str) -> usize {
-        std::iter::once(b'r')
+        std::iter::once(START)
             .chain(input.trim().bytes())
             .tuple_windows()
             .map(|(from, to)| Self::distance(from, to))
@@ -14,7 +17,7 @@ impl Solution for Day02 {
     }
 
     fn part_two(&self, input: &str) -> usize {
-        let mut current = b'r';
+        let mut current = START;
         let mut counts = input.trim().bytes().counts();
         let mut total = 0usize;
 
@@ -40,17 +43,14 @@ impl Solution for Day02 {
 
 impl Day02 {
     fn distance(from: u8, to: u8) -> usize {
-        let colors = b"roygbv";
         if from == to {
-            return colors.len();
+            return COLORS.len();
         }
 
-        let from_position = colors.iter().position(|&color| color == from).unwrap();
-        let to_position = colors.iter().position(|&color| color == to).unwrap();
+        let from_position = COLORS.iter().position(|&color| color == from).unwrap();
+        let to_position = COLORS.iter().position(|&color| color == to).unwrap();
 
-        let diff = to_position as isize - from_position as isize;
-
-        diff.rem_euclid(colors.len() as isize) as usize
+        (to_position + COLORS.len() - from_position) % COLORS.len()
     }
 }
 
