@@ -1,6 +1,6 @@
 use crate::solutions::Solution;
 use itertools::Itertools;
-use std::collections::hash_map::Entry;
+use std::collections::HashSet;
 
 const COLORS: &[u8; 6] = b"roygbv";
 const START: u8 = b'r';
@@ -17,31 +17,34 @@ impl Solution for Day02 {
     }
 
     fn part_two(&self, input: &str) -> usize {
-        let mut current = START;
-        let mut counts = input.trim().bytes().counts();
-        let mut total = 0usize;
+        let counts = input.trim().bytes().counts();
+        let repeats: usize = counts
+            .values()
+            .map(|count| (count - 1) * COLORS.len())
+            .sum();
 
-        while let Some((next, step)) = counts
-            .keys()
+        repeats + Self::path_distance(counts.into_keys().collect())
+    }
+}
+
+impl Day02 {
+    fn path_distance(mut remaining: HashSet<u8>) -> usize {
+        let mut current = START;
+        let mut total = 0;
+
+        while let Some((next, step)) = remaining
+            .iter()
             .map(|&color| (color, Self::distance(current, color)))
             .max_by_key(|&(_, step)| step)
         {
             total += step;
             current = next;
-
-            if let Entry::Occupied(mut entry) = counts.entry(next) {
-                *entry.get_mut() -= 1;
-                if *entry.get() == 0 {
-                    entry.remove();
-                }
-            }
+            remaining.remove(&next);
         }
 
         total
     }
-}
 
-impl Day02 {
     fn distance(from: u8, to: u8) -> usize {
         if from == to {
             return COLORS.len();
