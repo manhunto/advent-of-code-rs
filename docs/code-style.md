@@ -64,6 +64,7 @@ impl Day07 {
 
 - `mod tests { use super::*; … }` with `const EXAMPLE: &str = r#"..."#;` inside the file (2023's `read_2023_example` files are legacy — don't copy). Short one-line examples given in the prose go straight into the test, one `assert_eq!` each, without a constant (2015/day03).
 - Tests named `part_one_example_test` / `part_two_example_test`; extra tests named after the behaviour they check (`room_is_real_test`) or numbered (`_1`, `_2`).
+- Several multi-line examples, each with its own answer: one `EXAMPLE_N` constant and one `part_one_example_N_test` per example, in page order (2026/day03). Short one-line examples stay together in one test.
 - Expected value first: `assert_eq!("142", Day01.part_one(EXAMPLE));`.
 - Unsolved example tests carry `#[ignore = "unsolved"]`.
 

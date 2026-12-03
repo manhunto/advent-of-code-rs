@@ -13,7 +13,7 @@ Background for working in this repo. Researched 2026-12-01.
 ## Automation etiquette
 
 - All requests go through `aoc-client`, which sends a User-Agent identifying the tool.
-- Fetch once and cache to disk: inputs (`input`; `solve`/`bench` fetch a missing one once), answers (`output`), puzzle pages (`example`). Never fetch in a loop; re-download a puzzle page only with `example --refresh` (e.g. after part 1 is solved, to see part 2).
+- Fetch once and cache to disk: inputs (`input`; `solve`/`bench` fetch a missing one once), answers (`output`), puzzle pages (`example`). Never fetch in a loop; re-download a puzzle page only with `example --refresh` (after part 1 is solved, to see part 2 — the `example-tests` skill does this once).
 - Never submit answers (`solve -a…`) on the owner's behalf.
 
 ## Calendar

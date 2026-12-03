@@ -60,4 +60,4 @@ Whenever the commit touches a day's solution code — a newly solved part, but a
 
 ## 5. Finish
 
-Run `task checks`; it must pass before committing. Report the commit hash, the message, and whether the trailer was added (and which arguments you received).
+Run `task checks`; it must pass before committing. Report the commit hash, the message, and whether the trailer was added (and which arguments you received). If this commit marks part 1 as newly solved, end the report with: "Next: `example-tests 2 N YYYY` (part 2 example tests)."

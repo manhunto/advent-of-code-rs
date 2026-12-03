@@ -46,6 +46,7 @@ Any Rust code Claude writes or refactors (🟡 implementations, applied reviews,
 3. If something does not match, report only expected vs actual — never why or where (🔴).
 4. Submitting is the owner's job (`task submit P=1` / `P=2`); never submit.
 5. After a correct submission: `cargo run -- -dN -yYYYY output`, then the `commit` skill (removes `#[ignore]`, writes readme stars/timings via `bench --readme`, updates the map).
+6. Right after committing a solved part 1, start the `example-tests` skill with `2 N YYYY`: it refreshes the puzzle page once and adds the ignored part 2 example tests in their own `test(N/YYYY): …` commit, so part 2 can start right away.
 
 ## Commands
 
@@ -62,13 +63,14 @@ Underlying CLI (prefer it in skills, with explicit arguments):
 
 ## Commits
 
-Conventional Commits. Day work: `type(N/YYYY): …` without a leading zero (`feat(14/2016): …`, `chore(1/2026): init day`). General/tooling: unscoped (`chore: …`). Attribution: add `Co-Authored-By: Claude <noreply@anthropic.com>` only when Claude wrote most of the commit's non-mechanical content (tooling, skills, CLI, a refactor applied on request, an approach the owner described). No trailer for the owner's own solutions (even with Claude's bench/readme/map updates) or for `new-day`/`new-year` scaffolding. When starting the `commit` skill for your own work, pass `co-authored` in its arguments. Never push unless asked.
+Conventional Commits. Day work: `type(N/YYYY): …` without a leading zero (`feat(14/2016): …`, `chore(1/2026): init day`). General/tooling: unscoped (`chore: …`). Attribution: add `Co-Authored-By: Claude <noreply@anthropic.com>` only when Claude wrote most of the commit's non-mechanical content (tooling, skills, CLI, a refactor applied on request, an approach the owner described). No trailer for the owner's own solutions (even with Claude's bench/readme/map updates) or for `new-day`/`new-year` scaffolding and `example-tests` commits. When starting the `commit` skill for your own work, pass `co-authored` in its arguments. Never push unless asked.
 
 ## Skills
 
-Claude may start `rust`, `new-day`, `new-year` and `commit` (the latter only when the owner explicitly asks to commit, or approves `/rust-review` findings — see that skill). `hint`, `optimize`, `retro` and `rust-review` start only when the owner types the slash command — never invoke them yourself.
+Claude may start `rust`, `new-day`, `new-year`, `example-tests` and `commit` (the latter only when the owner explicitly asks to commit, or approves `/rust-review` findings — see that skill). `hint`, `optimize`, `retro` and `rust-review` start only when the owner types the slash command — never invoke them yourself.
 
-- `/new-day <day> [year]` — scaffold a day, fetch input and example, ignored example test.
+- `/new-day <day> [year]` — scaffold a day, fetch input and puzzle page, ignored part 1 example tests (via `example-tests`).
+- `/example-tests <part> [day] [year]` — ignored example tests for one part from the puzzle text, one test per multi-line example; part 2 refreshes the page once.
 - `/new-year <year>` — add a year everywhere it is needed.
 - `/commit` — commit in repo style; updates readme timings and `docs/map/`.
 - `/hint [rung] [day] [year]` — escalating puzzle hints, never code.
