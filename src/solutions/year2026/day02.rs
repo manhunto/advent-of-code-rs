@@ -1,5 +1,6 @@
 use crate::solutions::Solution;
 use itertools::Itertools;
+use std::collections::hash_map::Entry;
 
 pub struct Day02;
 
@@ -25,10 +26,10 @@ impl Solution for Day02 {
             total += step;
             current = next;
 
-            if let Some(count) = counts.get_mut(&current) {
-                *count -= 1;
-                if *count == 0 {
-                    counts.remove(&current);
+            if let Entry::Occupied(mut entry) = counts.entry(next) {
+                *entry.get_mut() -= 1;
+                if *entry.get() == 0 {
+                    entry.remove();
                 }
             }
         }
