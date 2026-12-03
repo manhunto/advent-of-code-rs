@@ -1,6 +1,6 @@
 use crate::solutions::Solution;
 use itertools::Itertools;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 const COLORS: &[u8; 6] = b"roygbv";
 const START: u8 = b'r';
@@ -18,16 +18,19 @@ impl Solution for Day02 {
 
     fn part_two(&self, input: &str) -> usize {
         let counts = input.trim().bytes().counts();
-        let repeats: usize = counts
-            .values()
-            .map(|count| (count - 1) * COLORS.len())
-            .sum();
 
-        repeats + Self::path_distance(counts.into_keys().collect())
+        Self::repeat_distance(&counts) + Self::path_distance(counts.into_keys().collect())
     }
 }
 
 impl Day02 {
+    fn repeat_distance(counts: &HashMap<u8, usize>) -> usize {
+        counts
+            .values()
+            .map(|count| (count - 1) * COLORS.len())
+            .sum()
+    }
+
     fn path_distance(mut remaining: HashSet<u8>) -> usize {
         let mut current = START;
         let mut total = 0;
