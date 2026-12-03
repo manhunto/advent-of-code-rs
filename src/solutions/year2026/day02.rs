@@ -17,8 +17,36 @@ impl Solution for Day02 {
         moves
     }
 
-    fn part_two(&self, _input: &str) -> u64 {
-        0
+    fn part_two(&self, input: &str) -> usize {
+        let mut vec = std::iter::once(b'r')
+            .chain(input.trim().bytes())
+            .collect::<Vec<_>>();
+        let mut pointer = vec.remove(0);
+        let mut map = vec.iter().counts();
+        let mut moves = 0usize;
+
+        loop {
+            let best = map
+                .iter()
+                .map(|(&name, _)| (name, distance(pointer, *name)))
+                .max_by_key(|&(_, s)| s);
+
+            if let Some(best) = best {
+                moves += best.1;
+                pointer = *best.0;
+
+                if let Some(count) = map.get_mut(&pointer) {
+                    *count -= 1;
+                    if *count == 0 {
+                        map.remove(&pointer);
+                    }
+                }
+            } else {
+                break;
+            }
+        }
+
+        moves
     }
 }
 
@@ -46,6 +74,14 @@ mod tests {
         assert_eq!(11, Day02.part_one("roygbv"));
         assert_eq!(30, Day02.part_one("vbgyor"));
         assert_eq!(35, Day02.part_one("vvvvvv"));
+    }
+
+    #[test]
+    fn part_two_example_test() {
+        assert_eq!(32, Day02.part_two("rybryb"));
+        assert_eq!(33, Day02.part_two("vrvbvg"));
+        assert_eq!(55, Day02.part_two("groovyyoyo"));
+        assert_eq!(103, Day02.part_two("roygbvroygbvroygbv"));
     }
 
     #[test]
