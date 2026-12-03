@@ -8,47 +8,47 @@ impl Solution for Day02 {
         std::iter::once(b'r')
             .chain(input.trim().bytes())
             .tuple_windows()
-            .map(|(a, b)| distance(a, b))
+            .map(|(from, to)| distance(from, to))
             .sum()
     }
 
     fn part_two(&self, input: &str) -> usize {
-        let mut pointer = b'r';
-        let mut map = input.trim().bytes().counts();
-        let mut moves = 0usize;
+        let mut current = b'r';
+        let mut counts = input.trim().bytes().counts();
+        let mut total = 0usize;
 
-        while let Some((next, step)) = map
-            .iter()
-            .map(|(&name, _)| (name, distance(pointer, name)))
-            .max_by_key(|&(_, s)| s)
+        while let Some((next, step)) = counts
+            .keys()
+            .map(|&color| (color, distance(current, color)))
+            .max_by_key(|&(_, step)| step)
         {
-            moves += step;
-            pointer = next;
+            total += step;
+            current = next;
 
-            if let Some(count) = map.get_mut(&pointer) {
+            if let Some(count) = counts.get_mut(&current) {
                 *count -= 1;
                 if *count == 0 {
-                    map.remove(&pointer);
+                    counts.remove(&current);
                 }
             }
         }
 
-        moves
+        total
     }
 }
 
-fn distance(a: u8, b: u8) -> usize {
-    let letters = b"roygbv";
-    if a == b {
-        return letters.len();
+fn distance(from: u8, to: u8) -> usize {
+    let colors = b"roygbv";
+    if from == to {
+        return colors.len();
     }
 
-    let a_position = letters.iter().position(|&c| c == a).unwrap();
-    let b_position = letters.iter().position(|&c| c == b).unwrap();
+    let from_position = colors.iter().position(|&color| color == from).unwrap();
+    let to_position = colors.iter().position(|&color| color == to).unwrap();
 
-    let diff = b_position as isize - a_position as isize;
+    let diff = to_position as isize - from_position as isize;
 
-    diff.rem_euclid(letters.len() as isize) as usize
+    diff.rem_euclid(colors.len() as isize) as usize
 }
 
 #[cfg(test)]
