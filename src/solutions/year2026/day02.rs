@@ -9,7 +9,7 @@ impl Solution for Day02 {
         std::iter::once(b'r')
             .chain(input.trim().bytes())
             .tuple_windows()
-            .map(|(from, to)| distance(from, to))
+            .map(|(from, to)| Self::distance(from, to))
             .sum()
     }
 
@@ -20,7 +20,7 @@ impl Solution for Day02 {
 
         while let Some((next, step)) = counts
             .keys()
-            .map(|&color| (color, distance(current, color)))
+            .map(|&color| (color, Self::distance(current, color)))
             .max_by_key(|&(_, step)| step)
         {
             total += step;
@@ -38,18 +38,20 @@ impl Solution for Day02 {
     }
 }
 
-fn distance(from: u8, to: u8) -> usize {
-    let colors = b"roygbv";
-    if from == to {
-        return colors.len();
+impl Day02 {
+    fn distance(from: u8, to: u8) -> usize {
+        let colors = b"roygbv";
+        if from == to {
+            return colors.len();
+        }
+
+        let from_position = colors.iter().position(|&color| color == from).unwrap();
+        let to_position = colors.iter().position(|&color| color == to).unwrap();
+
+        let diff = to_position as isize - from_position as isize;
+
+        diff.rem_euclid(colors.len() as isize) as usize
     }
-
-    let from_position = colors.iter().position(|&color| color == from).unwrap();
-    let to_position = colors.iter().position(|&color| color == to).unwrap();
-
-    let diff = to_position as isize - from_position as isize;
-
-    diff.rem_euclid(colors.len() as isize) as usize
 }
 
 #[cfg(test)]
@@ -74,9 +76,9 @@ mod tests {
 
     #[test]
     fn distance_test() {
-        assert_eq!(1, distance(b'r', b'o'));
-        assert_eq!(4, distance(b'o', b'v'));
-        assert_eq!(6, distance(b'r', b'r'));
-        assert_eq!(1, distance(b'v', b'r'))
+        assert_eq!(1, Day02::distance(b'r', b'o'));
+        assert_eq!(4, Day02::distance(b'o', b'v'));
+        assert_eq!(6, Day02::distance(b'r', b'r'));
+        assert_eq!(1, Day02::distance(b'v', b'r'))
     }
 }
