@@ -94,6 +94,6 @@ mod tests {
         assert_eq!(1, Day02::distance(b'r', b'o'));
         assert_eq!(4, Day02::distance(b'o', b'v'));
         assert_eq!(6, Day02::distance(b'r', b'r'));
-        assert_eq!(1, Day02::distance(b'v', b'r'))
+        assert_eq!(1, Day02::distance(b'v', b'r'));
     }
 }
